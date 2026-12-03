@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration Form</title>
+
+    <style>
+
+        /* 1. Universal Selector */
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* 2. Element Selector */
+        body {
+            background-color: #e8f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #075985;
+            text-align: center;
+        }
+
+        /* 3. Class Selector */
+        .container {
+            width: 550px;
+            max-width: 100%;
+            background-color: white;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px #b0cbd5;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        /* 4. ID Selector */
+        #event-heading {
+            color: #0e7490;
+            text-transform: uppercase;
+        }
+
+        /* 5. Group Selector */
+        label, legend {
+            color: #164e63;
+            font-weight: bold;
+        }
+
+        /* 6. Descendant Selector */
+        .container input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        /* 7. Child Selector */
+        .form-group > label {
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        /* 8. Attribute Selector */
+        input[type="email"],
+        input[type="tel"] {
+            background-color: #ecfeff;
+        }
+
+        /* 9. Pseudo-class - Focus */
+        input:focus, textarea:focus, select:focus {
+            outline: 2px solid #0891b2;
+            border-color: #0891b2;
+        }
+
+        /* 10. Pseudo-class - Hover */
+        button:hover {
+            background-color: #155e75;
+        }
+
+        /* 11. Adjacent Sibling Selector */
+        h1 + p {
+            text-align: center;
+            color: #64748b;
+        }
+
+        /* 12. General Sibling Selector */
+        h1 ~ p {
+            line-height: 1.6;
+        }
+
+        /* 13. First Child Selector */
+        .form-group:first-child {
+            margin-top: 10px;
+        }
+
+        /* 14. Last Child Selector */
+        .form-group:last-child {
+            margin-bottom: 25px;
+        }
+
+        /* 15. Nth Child Selector */
+        .form-group:nth-child(2) {
+            background-color: #f0fdfa;
+            padding: 10px;
+        }
+
+        /* Additional styling */
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        .options label {
+            display: inline-block;
+            margin: 8px;
+            font-weight: normal;
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0891b2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 id="event-heading">Event Registration</h1>
+
+        <p>Register now and be a part of our exciting event!</p>
+
+        <form>
+
+            <div class="form-group">
+                <label for="fullname">Full Name:</label>
+                <input type="text" id="fullname"
+                placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email"
+                placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Mobile Number:</label>
+                <input type="tel" id="phone"
+                placeholder="Enter mobile number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Event Date:</label>
+                <input type="date" id="date">
+            </div>
+
+            <div class="form-group options">
+                <label>Participation Type:</label>
+
+                <label>
+                    <input type="radio" name="type" value="online">
+                    Online
+                </label>
+
+                <label>
+                    <input type="radio" name="type" value="offline">
+                    Offline
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label for="event">Choose Event:</label>
+
+                <select id="event">
+                    <option>Select an Event</option>
+                    <option>Technical Workshop</option>
+                    <option>Hackathon</option>
+                    <option>Cultural Fest</option>
+                    <option>Web Development Seminar</option>
+                </select>
+            </div>
+
+            <div class="form-group options">
+                <label>Interests:</label>
+
+                <label>
+                    <input type="checkbox"> Coding
+                </label>
+
+                <label>
+                    <input type="checkbox"> Designing
+                </label>
+
+                <label>
+                    <input type="checkbox"> Networking
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Additional Message:</label>
+
+                <textarea id="message" rows="4"
+                placeholder="Write your message here"></textarea>
+            </div>
+
+            <div class="form-group">
+                <button type="submit">Register Now</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
