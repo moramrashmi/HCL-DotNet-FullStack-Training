@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tokens and Operators</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6a1b9a;
+        }
+
+        h2 {
+            color: #8e44ad;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px #cccccc;
+        }
+
+        button {
+            background-color: #8e44ad;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #6a1b9a;
+        }
+
+        #result {
+            color: green;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        code {
+            background-color: #eeeeee;
+            padding: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Tokens and Operators</h1>
+
+    <div class="container">
+        <h2>1. JavaScript Tokens</h2>
+
+        <p>
+            Tokens are the smallest individual units of a JavaScript program.
+        </p>
+
+        <h3>Types of Tokens</h3>
+
+        <h4>a) Identifiers</h4>
+        <p>
+            Identifiers are names given to variables, functions and classes.
+        </p>
+        <p>Example: <code>studentName</code>, <code>total</code></p>
+
+        <h4>b) Keywords</h4>
+        <p>
+            Keywords are reserved words that have special meanings in JavaScript.
+        </p>
+        <p>Example: <code>let</code>, <code>const</code>, <code>if</code>, <code>for</code></p>
+
+        <h4>c) Literals</h4>
+        <p>
+            Literals are fixed values used in a program.
+        </p>
+        <p>Example: <code>100</code>, <code>"Hello"</code>, <code>true</code></p>
+
+        <h4>d) Separators</h4>
+        <p>
+            Separators are symbols used to organize JavaScript code.
+        </p>
+        <p>Example: <code>() {} [] , ; .</code></p>
+    </div>
+
+    <div class="container">
+        <h2>2. JavaScript Comments</h2>
+
+        <p>Comments are used to explain code. They are not executed.</p>
+
+        <h3>Single-line Comment</h3>
+        <p><code>// This is a single-line comment</code></p>
+
+        <h3>Multi-line Comment</h3>
+        <p><code>/* This is a multi-line comment */</code></p>
+    </div>
+
+    <div class="container">
+        <h2>3. Arithmetic Operators</h2>
+
+        <p>Used to perform mathematical operations.</p>
+
+        <ul>
+            <li>+ Addition</li>
+            <li>- Subtraction</li>
+            <li>* Multiplication</li>
+            <li>/ Division</li>
+            <li>% Modulus</li>
+            <li>** Exponentiation</li>
+        </ul>
+
+        <button onclick="arithmetic()">Show Arithmetic Result</button>
+        <p id="arithmeticResult"></p>
+    </div>
+
+    <div class="container">
+        <h2>4. Assignment Operators</h2>
+
+        <p>Used to assign values to variables.</p>
+
+        <ul>
+            <li>= Assignment</li>
+            <li>+= Addition assignment</li>
+            <li>-= Subtraction assignment</li>
+            <li>*= Multiplication assignment</li>
+            <li>/= Division assignment</li>
+            <li>%= Modulus assignment</li>
+        </ul>
+
+        <button onclick="assignment()">Show Assignment Result</button>
+        <p id="assignmentResult"></p>
+    </div>
+
+    <div class="container">
+        <h2>5. Relational Operators</h2>
+
+        <p>Used to compare two values.</p>
+
+        <ul>
+            <li> Greater than (&gt;)</li>
+            <li> Less than (&lt;)</li>
+            <li> Greater than or equal (&gt;=)</li>
+            <li> Less than or equal (&lt;=)</li>
+            <li> Equal (==)</li>
+            <li> Strict equal (===)</li>
+            <li> Not equal (!=)</li>
+        </ul>
+
+        <button onclick="relational()">Show Comparison</button>
+        <p id="relationalResult"></p>
+    </div>
+
+    <div class="container">
+        <h2>6. Logical Operators</h2>
+
+        <p>Used to combine or reverse conditions.</p>
+
+        <ul>
+            <li>&amp;&amp; AND</li>
+            <li>|| OR</li>
+            <li>! NOT</li>
+        </ul>
+
+        <button onclick="logical()">Show Logical Result</button>
+        <p id="logicalResult"></p>
+    </div>
+
+    <div class="container">
+        <h2>7. Bitwise and Shift Operators</h2>
+
+        <p>Bitwise operators work on binary representations of numbers.</p>
+
+        <ul>
+            <li>&amp; Bitwise AND</li>
+            <li>| Bitwise OR</li>
+            <li>^ Bitwise XOR</li>
+            <li>&lt;&lt; Left Shift</li>
+            <li>&gt;&gt; Right Shift</li>
+        </ul>
+
+        <button onclick="bitwise()">Show Bitwise Result</button>
+        <p id="bitwiseResult"></p>
+    </div>
+
+    <div class="container">
+        <h2>8. Unary Operators</h2>
+
+        <p>Unary operators work with a single operand.</p>
+
+        <ul>
+            <li>++ Increment</li>
+            <li>-- Decrement</li>
+            <li>! Logical NOT</li>
+        </ul>
+
+        <button onclick="unary()">Show Unary Result</button>
+        <p id="unaryResult"></p>
+    </div>
+
+    <div class="container">
+        <h2>9. Ternary Operator</h2>
+
+        <p>
+            Ternary operator is a short form of if-else.
+            Syntax: condition ? expression1 : expression2
+        </p>
+
+        <button onclick="ternary()">Check Student Result</button>
+        <p id="ternaryResult"></p>
+    </div>
+
+    <script>
+
+        // Arithmetic Operators
+        function arithmetic() {
+            let a = 20;
+            let b = 10;
+
+            document.getElementById("arithmeticResult").innerHTML =
+                "Addition: " + (a + b) +
+                "<br>Subtraction: " + (a - b) +
+                "<br>Multiplication: " + (a * b) +
+                "<br>Division: " + (a / b) +
+                "<br>Modulus: " + (a % b) +
+                "<br>Exponentiation: " + (a ** 2);
+        }
+
+        // Assignment Operators
+        function assignment() {
+            let x = 10;
+
+            x += 5;
+
+            document.getElementById("assignmentResult").innerHTML =
+                "After x += 5, value of x is: " + x;
+        }
+
+        // Relational Operators
+        function relational() {
+            let a = 20;
+            let b = 10;
+
+            document.getElementById("relationalResult").innerHTML =
+                "a > b: " + (a > b) +
+                "<br>a < b: " + (a < b) +
+                "<br>a == b: " + (a == b) +
+                "<br>a === b: " + (a === b);
+        }
+
+        // Logical Operators
+        function logical() {
+            let age = 20;
+
+            document.getElementById("logicalResult").innerHTML =
+                "Age >= 18 AND Age <= 60: " +
+                (age >= 18 && age <= 60) +
+                "<br>Age < 18 OR Age > 60: " +
+                (age < 18 || age > 60) +
+                "<br>NOT true: " + (!true);
+        }
+
+        // Bitwise and Shift Operators
+        function bitwise() {
+            let a = 5;
+            let b = 3;
+
+            document.getElementById("bitwiseResult").innerHTML =
+                "Bitwise AND: " + (a & b) +
+                "<br>Bitwise OR: " + (a | b) +
+                "<br>Bitwise XOR: " + (a ^ b) +
+                "<br>Left Shift: " + (a << 1) +
+                "<br>Right Shift: " + (a >> 1);
+        }
+
+        // Unary Operators
+        function unary() {
+            let x = 10;
+            x++;
+
+            document.getElementById("unaryResult").innerHTML =
+                "After Increment: " + x;
+
+            x--;
+
+            document.getElementById("unaryResult").innerHTML +=
+                "<br>After Decrement: " + x;
+        }
+
+        // Ternary Operator
+        function ternary() {
+            let marks = 75;
+
+            let result = marks >= 35 ? "Pass" : "Fail";
+
+            document.getElementById("ternaryResult").innerHTML =
+                "Student Marks: " + marks +
+                "<br>Result: " + result;
+        }
+
+    </script>
+
+</body>
+</html>

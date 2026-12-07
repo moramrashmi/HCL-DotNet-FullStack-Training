@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Objects and JSON</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6a1b9a;
+        }
+
+        h2 {
+            color: #8e44ad;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px #cccccc;
+        }
+
+        button {
+            background-color: #8e44ad;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #6a1b9a;
+        }
+
+        .result {
+            color: green;
+            font-weight: bold;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Objects and JSON</h1>
+
+    <div class="container">
+        <h2>1. Introduction to Objects</h2>
+
+        <p>
+            An object is a non-primitive data type used to store
+            data in the form of key-value pairs.
+        </p>
+
+        <p>Example: student = { name: "Rashmi", age: 20 }</p>
+
+        <button onclick="objectExample()">Show Object</button>
+        <p id="objectResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>2. Creating and Accessing Objects</h2>
+
+        <p>
+            Objects can be created using object literals.
+            Properties can be accessed using dot notation
+            or bracket notation.
+        </p>
+
+        <button onclick="accessObject()">Access Properties</button>
+        <p id="accessResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>3. Adding, Updating and Deleting Properties</h2>
+
+        <p>
+            We can add new properties, update existing properties
+            and delete properties from an object.
+        </p>
+
+        <button onclick="addProperty()">Add Property</button>
+        <button onclick="updateProperty()">Update Property</button>
+        <button onclick="deleteProperty()">Delete Property</button>
+
+        <p id="modifyResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>4. Object Methods</h2>
+
+        <p>
+            A method is a function defined inside an object.
+        </p>
+
+        <button onclick="objectMethod()">Call Object Method</button>
+        <p id="methodResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>5. Object.keys()</h2>
+
+        <p>
+            Object.keys() returns an array containing
+            the property names of an object.
+        </p>
+
+        <button onclick="keysExample()">Show Keys</button>
+        <p id="keysResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>6. Object.values()</h2>
+
+        <p>
+            Object.values() returns an array containing
+            the property values of an object.
+        </p>
+
+        <button onclick="valuesExample()">Show Values</button>
+        <p id="valuesResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>7. Object.entries()</h2>
+
+        <p>
+            Object.entries() returns an array of key-value pairs.
+        </p>
+
+        <button onclick="entriesExample()">Show Entries</button>
+        <p id="entriesResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>8. Object.seal() and Object.isSealed()</h2>
+
+        <p>
+            Object.seal() prevents adding or deleting properties.
+            Existing properties can still be updated.
+        </p>
+
+        <p>
+            Object.isSealed() checks whether an object is sealed.
+        </p>
+
+        <button onclick="sealExample()">Seal Object</button>
+        <p id="sealResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>9. Object.freeze() and Object.isFrozen()</h2>
+
+        <p>
+            Object.freeze() prevents adding, deleting and updating
+            existing properties.
+        </p>
+
+        <p>
+            Object.isFrozen() checks whether an object is frozen.
+        </p>
+
+        <button onclick="freezeExample()">Freeze Object</button>
+        <p id="freezeResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>10. Introduction to JSON</h2>
+
+        <p>
+            JSON stands for JavaScript Object Notation.
+            It is a lightweight data format used to exchange
+            data between applications.
+        </p>
+
+        <p>
+            JSON data is represented using key-value pairs.
+            JSON property names and string values use double quotes.
+        </p>
+    </div>
+
+    <div class="container">
+        <h2>11. JSON.stringify()</h2>
+
+        <p>
+            JSON.stringify() converts a JavaScript object
+            into a JSON string.
+        </p>
+
+        <button onclick="stringifyExample()">Convert Object to JSON</button>
+        <p id="stringifyResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>12. JSON.parse()</h2>
+
+        <p>
+            JSON.parse() converts a JSON string into
+            a JavaScript object.
+        </p>
+
+        <button onclick="parseExample()">Convert JSON to Object</button>
+        <p id="parseResult" class="result"></p>
+    </div>
+
+    <script>
+
+        // 1. Object Example
+        function objectExample() {
+            let student = {
+                name: "Rashmi",
+                age: 20,
+                course: "AI & DS"
+            };
+
+            document.getElementById("objectResult").innerHTML =
+                "Name: " + student.name +
+                "<br>Age: " + student.age +
+                "<br>Course: " + student.course;
+        }
+
+        // 2. Accessing Object Properties
+        let employee = {
+            name: "Priya",
+            salary: 30000,
+            department: "IT"
+        };
+
+        function accessObject() {
+            document.getElementById("accessResult").innerHTML =
+                "Dot Notation: " + employee.name +
+                "<br>Bracket Notation: " + employee["salary"];
+        }
+
+        // 3. Adding Property
+        function addProperty() {
+            employee.city = "Vijayawada";
+
+            document.getElementById("modifyResult").innerHTML =
+                "After Adding: " + JSON.stringify(employee);
+        }
+
+        // Updating Property
+        function updateProperty() {
+            employee.salary = 40000;
+
+            document.getElementById("modifyResult").innerHTML =
+                "After Updating: " + JSON.stringify(employee);
+        }
+
+        // Deleting Property
+        function deleteProperty() {
+            delete employee.department;
+
+            document.getElementById("modifyResult").innerHTML =
+                "After Deleting: " + JSON.stringify(employee);
+        }
+
+        // 4. Object Method
+        let person = {
+            name: "Rashmi",
+
+            greet: function() {
+                return "Hello " + this.name + "!";
+            }
+        };
+
+        function objectMethod() {
+            document.getElementById("methodResult").innerHTML =
+                person.greet();
+        }
+
+        // 5. Object.keys()
+        function keysExample() {
+            let student = {
+                name: "Rashmi",
+                age: 20,
+                course: "AI & DS"
+            };
+
+            document.getElementById("keysResult").innerHTML =
+                Object.keys(student);
+        }
+
+        // 6. Object.values()
+        function valuesExample() {
+            let student = {
+                name: "Rashmi",
+                age: 20,
+                course: "AI & DS"
+            };
+
+            document.getElementById("valuesResult").innerHTML =
+                Object.values(student);
+        }
+
+        // 7. Object.entries()
+        function entriesExample() {
+            let student = {
+                name: "Rashmi",
+                age: 20,
+                course: "AI & DS"
+            };
+
+            document.getElementById("entriesResult").innerHTML =
+                JSON.stringify(Object.entries(student));
+        }
+
+        // 8. Object.seal()
+        function sealExample() {
+            let book = {
+                title: "JavaScript",
+                price: 500
+            };
+
+            Object.seal(book);
+
+            book.price = 600;
+
+            document.getElementById("sealResult").innerHTML =
+                "Updated Price: " + book.price +
+                "<br>Is Sealed: " + Object.isSealed(book);
+        }
+
+        // 9. Object.freeze()
+        function freezeExample() {
+            let laptop = {
+                brand: "Dell",
+                price: 50000
+            };
+
+            Object.freeze(laptop);
+
+            laptop.price = 60000;
+
+            document.getElementById("freezeResult").innerHTML =
+                "Price after Freeze: " + laptop.price +
+                "<br>Is Frozen: " + Object.isFrozen(laptop);
+        }
+
+        // 10. JSON.stringify()
+        function stringifyExample() {
+            let student = {
+                name: "Rashmi",
+                age: 20,
+                course: "AI & DS"
+            };
+
+            let jsonData = JSON.stringify(student);
+
+            document.getElementById("stringifyResult").innerHTML =
+                jsonData;
+        }
+
+        // 11. JSON.parse()
+        function parseExample() {
+            let jsonData = '{"name":"Rashmi","age":20,"course":"AI & DS"}';
+
+            let student = JSON.parse(jsonData);
+
+            document.getElementById("parseResult").innerHTML =
+                "Name: " + student.name +
+                "<br>Age: " + student.age +
+                "<br>Course: " + student.course;
+        }
+
+    </script>
+
+</body>
+</html>

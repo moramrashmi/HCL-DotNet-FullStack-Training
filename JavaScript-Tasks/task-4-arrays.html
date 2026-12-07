@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Arrays</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6a1b9a;
+        }
+
+        h2 {
+            color: #8e44ad;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px #cccccc;
+        }
+
+        button {
+            background-color: #8e44ad;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #6a1b9a;
+        }
+
+        .result {
+            color: green;
+            font-weight: bold;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Arrays and Array Methods</h1>
+
+    <div class="container">
+        <h2>1. Introduction to Arrays</h2>
+
+        <p>
+            An array is a special variable used to store multiple
+            values in a single variable.
+        </p>
+
+        <p>Example: let fruits = ["Apple", "Mango", "Orange"];</p>
+
+        <button onclick="arrayExample()">Show Array</button>
+        <p id="arrayResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>2. Array Creation</h2>
+
+        <p>Arrays can be created in two ways.</p>
+
+        <h3>Array Literal</h3>
+        <p>let colors = ["Red", "Green", "Blue"];</p>
+
+        <h3>Array Constructor</h3>
+        <p>let numbers = new Array(10, 20, 30);</p>
+
+        <button onclick="creationExample()">Show Creation</button>
+        <p id="creationResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>3. Accessing and Modifying Array Elements</h2>
+
+        <p>
+            Array elements are accessed using index numbers.
+            The first element starts from index 0.
+        </p>
+
+        <button onclick="accessExample()">Access Elements</button>
+        <button onclick="modifyExample()">Modify Element</button>
+
+        <p id="accessResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>4. Array Length Property</h2>
+
+        <p>
+            The length property returns the number of elements
+            present in an array.
+        </p>
+
+        <button onclick="lengthExample()">Show Length</button>
+        <p id="lengthResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>5. Adding and Removing Elements</h2>
+
+        <ul>
+            <li>push() - Adds an element at the end.</li>
+            <li>pop() - Removes the last element.</li>
+            <li>unshift() - Adds an element at the beginning.</li>
+            <li>shift() - Removes the first element.</li>
+        </ul>
+
+        <button onclick="pushExample()">Push</button>
+        <button onclick="popExample()">Pop</button>
+        <button onclick="unshiftExample()">Unshift</button>
+        <button onclick="shiftExample()">Shift</button>
+
+        <p id="addRemoveResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>6. slice() and splice()</h2>
+
+        <p>
+            slice() returns a selected portion without changing
+            the original array.
+        </p>
+
+        <p>
+            splice() can add, remove or replace elements in
+            the original array.
+        </p>
+
+        <button onclick="sliceExample()">Slice</button>
+        <button onclick="spliceExample()">Splice</button>
+
+        <p id="sliceSpliceResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>7. Searching Array Elements</h2>
+
+        <ul>
+            <li>indexOf() - Returns the index of an element.</li>
+            <li>includes() - Checks whether an element exists.</li>
+        </ul>
+
+        <button onclick="searchExample()">Search Elements</button>
+        <p id="searchResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>8. map() Method</h2>
+
+        <p>
+            map() creates a new array by performing an operation
+            on every element.
+        </p>
+
+        <button onclick="mapExample()">Apply Map</button>
+        <p id="mapResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>9. filter() Method</h2>
+
+        <p>
+            filter() creates a new array containing elements
+            that satisfy a condition.
+        </p>
+
+        <button onclick="filterExample()">Apply Filter</button>
+        <p id="filterResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>10. reduce() Method</h2>
+
+        <p>
+            reduce() combines all array elements into a single value.
+        </p>
+
+        <button onclick="reduceExample()">Apply Reduce</button>
+        <p id="reduceResult" class="result"></p>
+    </div>
+
+    <script>
+
+        // 1. Array Example
+        function arrayExample() {
+            let fruits = ["Apple", "Mango", "Orange"];
+
+            document.getElementById("arrayResult").innerHTML =
+                "Fruits: " + fruits;
+        }
+
+        // 2. Array Creation
+        function creationExample() {
+            let colors = ["Red", "Green", "Blue"];
+            let numbers = new Array(10, 20, 30);
+
+            document.getElementById("creationResult").innerHTML =
+                "Array Literal: " + colors +
+                "<br>Array Constructor: " + numbers;
+        }
+
+        // 3. Accessing Elements
+        let students = ["Rashmi", "Priya", "Anu"];
+
+        function accessExample() {
+            document.getElementById("accessResult").innerHTML =
+                "First Student: " + students[0] +
+                "<br>Second Student: " + students[1];
+        }
+
+        // Modifying Elements
+        function modifyExample() {
+            students[1] = "Sneha";
+
+            document.getElementById("accessResult").innerHTML =
+                "Modified Array: " + students;
+        }
+
+        // 4. Length Property
+        function lengthExample() {
+            let subjects = ["Java", "Python", "HTML", "CSS"];
+
+            document.getElementById("lengthResult").innerHTML =
+                "Subjects: " + subjects +
+                "<br>Array Length: " + subjects.length;
+        }
+
+        // 5. push()
+        let numbers = [10, 20, 30];
+
+        function pushExample() {
+            numbers.push(40);
+
+            document.getElementById("addRemoveResult").innerHTML =
+                "After push(): " + numbers;
+        }
+
+        // pop()
+        function popExample() {
+            numbers.pop();
+
+            document.getElementById("addRemoveResult").innerHTML =
+                "After pop(): " + numbers;
+        }
+
+        // unshift()
+        function unshiftExample() {
+            numbers.unshift(5);
+
+            document.getElementById("addRemoveResult").innerHTML =
+                "After unshift(): " + numbers;
+        }
+
+        // shift()
+        function shiftExample() {
+            numbers.shift();
+
+            document.getElementById("addRemoveResult").innerHTML =
+                "After shift(): " + numbers;
+        }
+
+        // 6. slice()
+        function sliceExample() {
+            let values = [10, 20, 30, 40, 50];
+
+            let result = values.slice(1, 4);
+
+            document.getElementById("sliceSpliceResult").innerHTML =
+                "Original Array: " + values +
+                "<br>slice(1, 4): " + result;
+        }
+
+        // splice()
+        function spliceExample() {
+            let values = [10, 20, 30, 40, 50];
+
+            values.splice(1, 2, 100);
+
+            document.getElementById("sliceSpliceResult").innerHTML =
+                "After splice(): " + values;
+        }
+
+        // 7. Searching
+        function searchExample() {
+            let fruits = ["Apple", "Mango", "Orange"];
+
+            document.getElementById("searchResult").innerHTML =
+                "Index of Mango: " + fruits.indexOf("Mango") +
+                "<br>Includes Apple: " + fruits.includes("Apple");
+        }
+
+        // 8. map()
+        function mapExample() {
+            let prices = [450, 20, 45, 30, 65];
+
+            let updatedPrices = prices.map(price => price + 150);
+
+            document.getElementById("mapResult").innerHTML =
+                "Original Prices: " + prices +
+                "<br>Updated Prices: " + updatedPrices;
+        }
+
+        // 9. filter()
+        function filterExample() {
+            let prices = [600, 170, 195, 180, 215];
+
+            let filteredPrices = prices.filter(
+                price => price > 50 && price < 450
+            );
+
+            document.getElementById("filterResult").innerHTML =
+                "Filtered Prices: " + filteredPrices;
+        }
+
+        // 10. reduce()
+        function reduceExample() {
+            let prices = [170, 195, 180, 215];
+
+            let total = prices.reduce(
+                (sum, price) => sum + price, 0
+            );
+
+            document.getElementById("reduceResult").innerHTML =
+                "Total Price: " + total;
+        }
+
+    </script>
+
+</body>
+</html>

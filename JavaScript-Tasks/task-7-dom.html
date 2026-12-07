@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript BOM, DOM and Events</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6a1b9a;
+        }
+
+        h2 {
+            color: #8e44ad;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px #cccccc;
+        }
+
+        button {
+            background-color: #8e44ad;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #6a1b9a;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        .result {
+            color: green;
+            font-weight: bold;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .demo-box {
+            padding: 15px;
+            background-color: #eeeeee;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript BOM, DOM and Events</h1>
+
+    <!-- BOM -->
+    <div class="container">
+        <h2>1. Browser Object Model (BOM)</h2>
+
+        <p>
+            BOM stands for Browser Object Model.
+            It allows JavaScript to interact with the browser.
+        </p>
+
+        <p>Examples: window, location, history, navigator and screen.</p>
+
+        <button onclick="showBOM()">Show Browser Information</button>
+        <p id="bomResult" class="result"></p>
+    </div>
+
+    <!-- Window Object -->
+    <div class="container">
+        <h2>2. Window Object</h2>
+
+        <p>
+            The window object represents the browser window.
+            It is the global object in browser JavaScript.
+        </p>
+
+        <button onclick="showWindow()">Show Window Details</button>
+        <p id="windowResult" class="result"></p>
+    </div>
+
+    <!-- DOM -->
+    <div class="container">
+        <h2>3. Document Object Model (DOM)</h2>
+
+        <p>
+            DOM stands for Document Object Model.
+            It represents an HTML document as a tree of objects.
+        </p>
+
+        <p>
+            JavaScript uses DOM to access and modify HTML elements,
+            content and styles.
+        </p>
+
+        <button onclick="showDOM()">Show DOM Example</button>
+        <p id="domResult" class="result"></p>
+    </div>
+
+    <!-- DOM Methods -->
+    <div class="container">
+        <h2>4. DOM Methods</h2>
+
+        <p>Common DOM methods:</p>
+
+        <ul>
+            <li>getElementById()</li>
+            <li>getElementsByClassName()</li>
+            <li>getElementsByTagName()</li>
+            <li>querySelector()</li>
+            <li>querySelectorAll()</li>
+            <li>createElement()</li>
+            <li>appendChild()</li>
+            <li>remove()</li>
+        </ul>
+
+        <button onclick="createElementExample()">Create New Element</button>
+
+        <div id="newElementArea" class="demo-box">
+            New elements will appear here.
+        </div>
+    </div>
+
+    <!-- DOM Selectors -->
+    <div class="container">
+        <h2>5. DOM Selectors</h2>
+
+        <p id="selectorId">This is an ID selector example.</p>
+
+        <p class="selectorClass">This is a class selector example.</p>
+
+        <button onclick="idSelector()">getElementById()</button>
+        <button onclick="classSelector()">getElementsByClassName()</button>
+        <button onclick="querySelectorExample()">querySelector()</button>
+        <button onclick="querySelectorAllExample()">querySelectorAll()</button>
+
+        <p id="selectorResult" class="result"></p>
+    </div>
+
+    <!-- HTML and CSS Manipulation -->
+    <div class="container">
+        <h2>6. Changing HTML and CSS using JavaScript</h2>
+
+        <p id="changeText">Welcome to JavaScript DOM!</p>
+
+        <button onclick="changeHTML()">Change HTML</button>
+        <button onclick="changeCSS()">Change CSS</button>
+
+        <p id="changeResult" class="result"></p>
+    </div>
+
+    <!-- Events -->
+    <div class="container">
+        <h2>7. JavaScript Events</h2>
+
+        <p>
+            Events are actions that happen in a web page,
+            such as clicking, typing, loading or moving the mouse.
+        </p>
+
+        <p>Examples: click, mouseover, keydown, change and submit.</p>
+
+        <button onclick="showEvent()">Click Event</button>
+
+        <p id="eventResult" class="result"></p>
+    </div>
+
+    <!-- HTML Attribute -->
+    <div class="container">
+        <h2>8. Event Handling using HTML Attribute</h2>
+
+        <p>
+            In this method, an event is directly written
+            inside an HTML element.
+        </p>
+
+        <button onclick="attributeEvent()">
+            HTML Attribute Event
+        </button>
+
+        <p id="attributeResult" class="result"></p>
+    </div>
+
+    <!-- DOM Property -->
+    <div class="container">
+        <h2>9. Event Handling using DOM Property</h2>
+
+        <p>
+            In this method, an event handler is assigned
+            to an element property using JavaScript.
+        </p>
+
+        <button id="propertyButton">DOM Property Event</button>
+
+        <p id="propertyResult" class="result"></p>
+    </div>
+
+    <!-- addEventListener -->
+    <div class="container">
+        <h2>10. Event Handling using addEventListener()</h2>
+
+        <p>
+            addEventListener() attaches an event handler
+            to an HTML element.
+        </p>
+
+        <button id="listenerButton">Add Event Listener</button>
+
+        <p id="listenerResult" class="result"></p>
+    </div>
+
+    <!-- Input Event -->
+    <div class="container">
+        <h2>11. Keyboard and Input Events</h2>
+
+        <p>Enter your name:</p>
+
+        <input type="text" id="nameInput" placeholder="Enter your name">
+
+        <p id="inputResult" class="result"></p>
+    </div>
+
+    <script>
+
+        // 1. BOM Example
+        function showBOM() {
+            document.getElementById("bomResult").innerHTML =
+                "Browser Language: " + navigator.language +
+                "<br>Screen Width: " + screen.width +
+                "<br>Screen Height: " + screen.height;
+        }
+
+        // 2. Window Object
+        function showWindow() {
+            document.getElementById("windowResult").innerHTML =
+                "Window Width: " + window.innerWidth +
+                "<br>Window Height: " + window.innerHeight;
+        }
+
+        // 3. DOM Example
+        function showDOM() {
+            document.getElementById("domResult").innerHTML =
+                "DOM represents HTML as a tree of objects.";
+        }
+
+        // 4. Creating and Appending Elements
+        function createElementExample() {
+            let newParagraph = document.createElement("p");
+
+            newParagraph.textContent =
+                "New paragraph created using JavaScript DOM!";
+
+            document.getElementById("newElementArea")
+                .appendChild(newParagraph);
+        }
+
+        // 5. getElementById()
+        function idSelector() {
+            let element = document.getElementById("selectorId");
+
+            document.getElementById("selectorResult").innerHTML =
+                element.textContent;
+        }
+
+        // getElementsByClassName()
+        function classSelector() {
+            let elements =
+                document.getElementsByClassName("selectorClass");
+
+            document.getElementById("selectorResult").innerHTML =
+                elements[0].textContent;
+        }
+
+        // querySelector()
+        function querySelectorExample() {
+            let element = document.querySelector(".selectorClass");
+
+            document.getElementById("selectorResult").innerHTML =
+                element.textContent;
+        }
+
+        // querySelectorAll()
+        function querySelectorAllExample() {
+            let elements = document.querySelectorAll("p");
+
+            document.getElementById("selectorResult").innerHTML =
+                "Total paragraph elements: " + elements.length;
+        }
+
+        // 6. Changing HTML
+        function changeHTML() {
+            document.getElementById("changeText").innerHTML =
+                "HTML content changed using JavaScript!";
+        }
+
+        // Changing CSS
+        function changeCSS() {
+            let element = document.getElementById("changeText");
+
+            element.style.color = "purple";
+            element.style.fontSize = "24px";
+            element.style.backgroundColor = "#eeeeee";
+            element.style.padding = "10px";
+        }
+
+        // 7. JavaScript Event
+        function showEvent() {
+            document.getElementById("eventResult").innerHTML =
+                "Button Click Event Successfully Executed!";
+        }
+
+        // 8. HTML Attribute Event
+        function attributeEvent() {
+            document.getElementById("attributeResult").innerHTML =
+                "Event handled using HTML onclick attribute.";
+        }
+
+        // 9. DOM Property Event
+        document.getElementById("propertyButton").onclick = function() {
+            document.getElementById("propertyResult").innerHTML =
+                "Event handled using DOM onclick property.";
+        };
+
+        // 10. addEventListener()
+        document.getElementById("listenerButton")
+            .addEventListener("click", function() {
+
+                document.getElementById("listenerResult").innerHTML =
+                    "Event handled using addEventListener()!";
+            });
+
+        // 11. Input Event
+        document.getElementById("nameInput")
+            .addEventListener("input", function() {
+
+                let name = this.value;
+
+                document.getElementById("inputResult").innerHTML =
+                    "Hello " + name;
+            });
+
+    </script>
+
+</body>
+</html>

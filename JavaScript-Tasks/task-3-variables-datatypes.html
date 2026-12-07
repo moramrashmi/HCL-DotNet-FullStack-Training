@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Variables and Data Types</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6a1b9a;
+        }
+
+        h2 {
+            color: #8e44ad;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px #cccccc;
+        }
+
+        button {
+            background-color: #8e44ad;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #6a1b9a;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .result {
+            color: green;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        code {
+            background-color: #eeeeee;
+            padding: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Variables and Data Types</h1>
+
+    <div class="container">
+        <h2>1. Introduction to Variables</h2>
+
+        <p>
+            A variable is a named memory location used to store data
+            in a JavaScript program.
+        </p>
+
+        <h3>Three Steps of Variables</h3>
+
+        <ul>
+            <li>Declaration - Creating a variable.</li>
+            <li>Initialization - Assigning a value to a variable.</li>
+            <li>Utilization - Using the variable in a program.</li>
+        </ul>
+
+        <button onclick="variableExample()">Show Variable Example</button>
+        <p id="variableResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>2. var Keyword</h2>
+
+        <p>
+            var is used to declare variables.
+            It allows redeclaration and reinitialization.
+            It is function-scoped.
+        </p>
+
+        <button onclick="varExample()">Show var Example</button>
+        <p id="varResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>3. let Keyword</h2>
+
+        <p>
+            let is used to declare block-scoped variables.
+            It allows reinitialization but does not allow
+            redeclaration in the same scope.
+        </p>
+
+        <button onclick="letExample()">Show let Example</button>
+        <p id="letResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>4. const Keyword</h2>
+
+        <p>
+            const is used to declare block-scoped variables.
+            It must be initialized during declaration.
+            It cannot be reassigned.
+        </p>
+
+        <button onclick="constExample()">Show const Example</button>
+        <p id="constResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>5. Scope of Variables</h2>
+
+        <p>
+            Scope determines where a variable can be accessed.
+        </p>
+
+        <ul>
+            <li>Global Scope - Accessible throughout the program.</li>
+            <li>Function Scope - Accessible inside a function.</li>
+            <li>Block Scope - Accessible inside a block { }.</li>
+        </ul>
+
+        <button onclick="scopeExample()">Show Scope Example</button>
+        <p id="scopeResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>6. Hoisting and Temporal Dead Zone</h2>
+
+        <p>
+            Hoisting is JavaScript's behavior of processing
+            declarations before executing the code.
+        </p>
+
+        <p>
+            var declarations are hoisted and initialized with undefined.
+            let and const are also hoisted, but cannot be accessed
+            before their declaration due to the Temporal Dead Zone (TDZ).
+        </p>
+
+        <button onclick="hoistingExample()">Show Hoisting Example</button>
+        <p id="hoistingResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>7. Primitive Data Types</h2>
+
+        <p>
+            Primitive data types store single values.
+        </p>
+
+        <ul>
+            <li>Number</li>
+            <li>String</li>
+            <li>Boolean</li>
+            <li>Undefined</li>
+            <li>Null</li>
+            <li>BigInt</li>
+            <li>Symbol</li>
+        </ul>
+
+        <button onclick="primitiveExample()">Show Primitive Types</button>
+        <p id="primitiveResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>8. Non-Primitive Data Types</h2>
+
+        <p>
+            Non-primitive data types are used to store collections
+            or more complex data.
+        </p>
+
+        <ul>
+            <li>Array</li>
+            <li>Object</li>
+            <li>Function</li>
+        </ul>
+
+        <button onclick="nonPrimitiveExample()">Show Non-Primitive Types</button>
+        <p id="nonPrimitiveResult" class="result"></p>
+    </div>
+
+    <script>
+
+        // Variable Declaration, Initialization and Utilization
+        function variableExample() {
+            let studentName;
+            studentName = "Rashmi";
+
+            document.getElementById("variableResult").innerHTML =
+                "Student Name: " + studentName;
+        }
+
+        // var Example
+        function varExample() {
+            var age = 20;
+            var age = 21;
+
+            age = 22;
+
+            document.getElementById("varResult").innerHTML =
+                "After redeclaration and reinitialization: " + age;
+        }
+
+        // let Example
+        function letExample() {
+            let marks = 80;
+
+            marks = 90;
+
+            document.getElementById("letResult").innerHTML =
+                "After reinitialization: " + marks;
+        }
+
+        // const Example
+        function constExample() {
+            const college = "SRGEC";
+
+            document.getElementById("constResult").innerHTML =
+                "College Name: " + college;
+        }
+
+        // Scope Example
+        function scopeExample() {
+            let message = "This is function block scope example";
+
+            if (true) {
+                let result = "Block scoped variable";
+                message += "<br>" + result;
+            }
+
+            document.getElementById("scopeResult").innerHTML = message;
+        }
+
+        // Hoisting Example
+        function hoistingExample() {
+            document.getElementById("hoistingResult").innerHTML =
+                "var example: " + hoistedVar;
+
+            var hoistedVar = 100;
+        }
+
+        // Primitive Data Types
+        function primitiveExample() {
+            let number = 100;
+            let name = "JavaScript";
+            let isAvailable = true;
+            let value;
+            let emptyValue = null;
+            let bigNumber = 12345678901234567890n;
+            let uniqueId = Symbol("id");
+
+            document.getElementById("primitiveResult").innerHTML =
+                "Number: " + typeof number +
+                "<br>String: " + typeof name +
+                "<br>Boolean: " + typeof isAvailable +
+                "<br>Undefined: " + typeof value +
+                "<br>Null: " + typeof emptyValue +
+                "<br>BigInt: " + typeof bigNumber +
+                "<br>Symbol: " + typeof uniqueId;
+        }
+
+        // Non-Primitive Data Types
+        function nonPrimitiveExample() {
+            let fruits = ["Apple", "Mango", "Orange"];
+
+            let student = {
+                name: "Rashmi",
+                age: 20,
+                course: "AI & DS"
+            };
+
+            function greet() {
+                return "Hello Student";
+            }
+
+            document.getElementById("nonPrimitiveResult").innerHTML =
+                "Array: " + fruits +
+                "<br>Object Name: " + student.name +
+                "<br>Function: " + greet();
+        }
+
+    </script>
+
+</body>
+</html>

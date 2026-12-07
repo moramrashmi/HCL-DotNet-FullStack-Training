@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Functions</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6a1b9a;
+        }
+
+        h2 {
+            color: #8e44ad;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px #cccccc;
+        }
+
+        button {
+            background-color: #8e44ad;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #6a1b9a;
+        }
+
+        .result {
+            color: green;
+            font-weight: bold;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Functions</h1>
+
+    <div class="container">
+        <h2>1. Introduction to Functions</h2>
+
+        <p>
+            A function is a block of reusable code designed
+            to perform a particular task.
+        </p>
+
+        <p>Advantages:</p>
+        <ul>
+            <li>Code reusability</li>
+            <li>Easy debugging</li>
+            <li>Better readability</li>
+            <li>Reduces code repetition</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h2>2. Normal / Named Function</h2>
+
+        <p>
+            A normal function is declared using the function
+            keyword and a function name.
+        </p>
+
+        <button onclick="normalFunction()">Run Function</button>
+        <p id="normalResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>3. Anonymous Function</h2>
+
+        <p>
+            An anonymous function is a function without a name.
+        </p>
+
+        <button onclick="anonymousFunction()">Run Anonymous Function</button>
+        <p id="anonymousResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>4. Function Expression</h2>
+
+        <p>
+            A function expression stores a function inside
+            a variable.
+        </p>
+
+        <button onclick="functionExpression()">Run Function Expression</button>
+        <p id="expressionResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>5. First-Class Function</h2>
+
+        <p>
+            In JavaScript, functions can be assigned to variables,
+            passed as arguments and returned from other functions.
+        </p>
+
+        <button onclick="firstClassFunction()">Run First-Class Function</button>
+        <p id="firstClassResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>6. IIFE Function</h2>
+
+        <p>
+            IIFE stands for Immediately Invoked Function Expression.
+            It executes immediately after it is defined.
+        </p>
+
+        <button onclick="iifeFunction()">Run IIFE</button>
+        <p id="iifeResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>7. Arrow Function</h2>
+
+        <p>
+            Arrow functions provide a shorter syntax for writing functions.
+            They were introduced in ES6.
+        </p>
+
+        <button onclick="arrowFunction()">Run Arrow Function</button>
+        <p id="arrowResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>8. Nested Function</h2>
+
+        <p>
+            A function defined inside another function is
+            called a nested function.
+        </p>
+
+        <button onclick="nestedFunction()">Run Nested Function</button>
+        <p id="nestedResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>9. Higher-Order Function</h2>
+
+        <p>
+            A higher-order function is a function that accepts
+            another function as an argument or returns a function.
+        </p>
+
+        <button onclick="higherOrderFunction()">Run Higher-Order Function</button>
+        <p id="higherOrderResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>10. Callback Function</h2>
+
+        <p>
+            A callback function is passed as an argument
+            to another function and executed by it.
+        </p>
+
+        <button onclick="callbackFunction()">Run Callback</button>
+        <p id="callbackResult" class="result"></p>
+    </div>
+
+    <div class="container">
+        <h2>11. Generator Function</h2>
+
+        <p>
+            A generator function can pause and resume execution
+            using the yield keyword.
+        </p>
+
+        <button onclick="generatorFunction()">Run Generator</button>
+        <p id="generatorResult" class="result"></p>
+    </div>
+
+    <script>
+
+        // 2. Normal / Named Function
+        function normalFunction() {
+            document.getElementById("normalResult").innerHTML =
+                "Hello! This is a Normal Function.";
+        }
+
+        // 3. Anonymous Function
+        let anonymous = function() {
+            return "This is an Anonymous Function.";
+        };
+
+        function anonymousFunction() {
+            document.getElementById("anonymousResult").innerHTML =
+                anonymous();
+        }
+
+        // 4. Function Expression
+        let add = function(a, b) {
+            return a + b;
+        };
+
+        function functionExpression() {
+            document.getElementById("expressionResult").innerHTML =
+                "Addition of 10 and 20: " + add(10, 20);
+        }
+
+        // 5. First-Class Function
+        function greet(name) {
+            return "Hello " + name;
+        }
+
+        function firstClassFunction() {
+            let message = greet;
+
+            document.getElementById("firstClassResult").innerHTML =
+                message("Rashmi");
+        }
+
+        // 6. IIFE
+        function iifeFunction() {
+            let message = (function() {
+                return "This is an IIFE Function.";
+            })();
+
+            document.getElementById("iifeResult").innerHTML = message;
+        }
+
+        // 7. Arrow Function
+        let multiply = (a, b) => a * b;
+
+        function arrowFunction() {
+            document.getElementById("arrowResult").innerHTML =
+                "Multiplication of 5 and 4: " + multiply(5, 4);
+        }
+
+        // 8. Nested Function
+        function outerFunction() {
+
+            function innerFunction() {
+                return "This is an Inner Function.";
+            }
+
+            return "Outer Function executed.<br>" + innerFunction();
+        }
+
+        function nestedFunction() {
+            document.getElementById("nestedResult").innerHTML =
+                outerFunction();
+        }
+
+        // 9. Higher-Order Function
+        function calculate(a, b, operation) {
+            return operation(a, b);
+        }
+
+        function higherOrderFunction() {
+            let result = calculate(10, 20, function(a, b) {
+                return a + b;
+            });
+
+            document.getElementById("higherOrderResult").innerHTML =
+                "Addition Result: " + result;
+        }
+
+        // 10. Callback Function
+        function displayMessage(callback) {
+            return callback();
+        }
+
+        function callbackFunction() {
+            let result = displayMessage(function() {
+                return "Hello! Callback Function executed.";
+            });
+
+            document.getElementById("callbackResult").innerHTML = result;
+        }
+
+        // 11. Generator Function
+        function* generateNumbers() {
+            yield 10;
+            yield 20;
+            yield 30;
+        }
+
+        function generatorFunction() {
+            let generator = generateNumbers();
+
+            document.getElementById("generatorResult").innerHTML =
+                generator.next().value + ", " +
+                generator.next().value + ", " +
+                generator.next().value;
+        }
+
+    </script>
+
+</body>
+</html>
