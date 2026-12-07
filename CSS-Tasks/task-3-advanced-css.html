@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Advanced CSS</title>
+
+    <style>
+        /* 1. Universal Selector */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 2. Body and Font Properties */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6fb;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 3. Header and Background Properties */
+        header {
+            background: linear-gradient(135deg, #3730a3, #7c3aed);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            font-size: 32px;
+            font-weight: bold;
+            font-style: normal;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 16px;
+        }
+
+        /* 4. Navigation - Flexbox */
+        nav {
+            background-color: #312e81;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 15px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #facc15;
+        }
+
+        /* 5. Main Content */
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #7c3aed;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .welcome h2 {
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+
+        /* 6. CSS Grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        /* 7. Box Model, Border and Transform */
+        .card {
+            background-color: white;
+            padding: 25px;
+            margin: 5px;
+            border: 2px solid #e0e7ff;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 8px 18px rgba(79,70,229,0.2);
+        }
+
+        .card h3 {
+            color: #6d28d9;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* 8. Transform Examples */
+        .demo {
+            background-color: #ede9fe;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .demo-box {
+            width: 100px;
+            height: 100px;
+            background-color: #7c3aed;
+            color: white;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: rotate(5deg);
+            border-radius: 10px;
+        }
+
+        /* 9. Animation */
+        .animated-text {
+            color: #6d28d9;
+            font-weight: bold;
+            animation: moveText 2s infinite alternate;
+        }
+
+        @keyframes moveText {
+            from {
+                transform: translateX(-10px);
+            }
+            to {
+                transform: translateX(10px);
+            }
+        }
+
+        /* 10. Position Properties */
+        .position-demo {
+            position: relative;
+            background-color: #ddd6fe;
+            padding: 35px;
+            margin-top: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .position-label {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background-color: #4f46e5;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        /* 11. Text Overflow */
+        .overflow-demo {
+            width: 250px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background-color: #e0e7ff;
+            padding: 10px;
+            margin: 25px auto;
+            border-radius: 5px;
+        }
+
+        /* 12. Background Image */
+        .background-demo {
+            background-image: url("https://images.unsplash.com/photo-1497366754035-f200968a6e72");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 180px;
+            border-radius: 10px;
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        /* 13. Footer */
+        footer {
+            background-color: #312e81;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* 14. Responsive Design - Tablet */
+        @media screen and (max-width: 900px) {
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 15. Responsive Design - Mobile */
+        @media screen and (max-width: 600px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 12px;
+            }
+
+            .background-demo {
+                font-size: 17px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Dashboard</h1>
+        <p>Welcome to your Learning Portal!</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">My Courses</a>
+        <a href="#">Assignments</a>
+        <a href="#">Attendance</a>
+        <a href="#">Profile</a>
+    </nav>
+
+    <main>
+
+        <section class="welcome">
+            <h2>Hello, Student!</h2>
+            <p>Track your academic progress and manage your learning.</p>
+        </section>
+
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Courses</h3>
+                <p>5 Active Courses</p>
+            </div>
+
+            <div class="card">
+                <h3>Assignments</h3>
+                <p>8 Pending Assignments</p>
+            </div>
+
+            <div class="card">
+                <h3>Attendance</h3>
+                <p>92% Attendance</p>
+            </div>
+
+            <div class="card">
+                <h3>CGPA</h3>
+                <p>8.67</p>
+            </div>
+
+        </section>
+
+        <section class="demo">
+            <h2>CSS Transform Example</h2>
+            <div class="demo-box">Rotate</div>
+            <p class="animated-text">Welcome to Advanced CSS!</p>
+        </section>
+
+        <section class="position-demo">
+            <span class="position-label">Absolute</span>
+            <h2>CSS Position Example</h2>
+            <p>This section demonstrates relative and absolute positioning.</p>
+        </section>
+
+        <section>
+            <h2 style="text-align:center; margin-top:30px;">
+                Text Overflow Example
+            </h2>
+
+            <div class="overflow-demo">
+                This is a long text used to demonstrate CSS text overflow property.
+            </div>
+        </section>
+
+        <section class="background-demo">
+            <p>Learning Makes You Better!</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Student Dashboard. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
