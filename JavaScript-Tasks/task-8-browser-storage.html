@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Storage</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff0f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c2185b;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 20px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #d8a0b5;
+        }
+
+        h2 {
+            color: #ad1457;
+        }
+
+        input {
+            padding: 10px;
+            width: 90%;
+            margin: 8px 0;
+            border: 1px solid #d88ca9;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #880e4f;
+        }
+
+        .output {
+            background-color: #fce4ec;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 5px;
+            min-height: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Browser Storage</h1>
+
+    <div class="container">
+
+        <h2>1. Local Storage</h2>
+
+        <p>Local Storage stores data permanently until it is removed.</p>
+
+        <input type="text" id="localInput"
+               placeholder="Enter your name">
+
+        <br>
+
+        <button onclick="saveLocal()">Save</button>
+        <button onclick="getLocal()">Get Data</button>
+        <button onclick="removeLocal()">Remove Data</button>
+        <button onclick="clearLocal()">Clear All</button>
+
+        <div class="output" id="localOutput">
+            Local Storage Output
+        </div>
+
+        <hr>
+
+        <h2>2. Session Storage</h2>
+
+        <p>Session Storage stores data temporarily for the current tab session.</p>
+
+        <input type="text" id="sessionInput"
+               placeholder="Enter your course">
+
+        <br>
+
+        <button onclick="saveSession()">Save</button>
+        <button onclick="getSession()">Get Data</button>
+        <button onclick="removeSession()">Remove Data</button>
+        <button onclick="clearSession()">Clear All</button>
+
+        <div class="output" id="sessionOutput">
+            Session Storage Output
+        </div>
+
+    </div>
+
+    <script>
+
+        // LOCAL STORAGE
+
+        function saveLocal() {
+            let name = document.getElementById("localInput").value;
+
+            if (name === "") {
+                alert("Please enter your name");
+                return;
+            }
+
+            localStorage.setItem("studentName", name);
+
+            document.getElementById("localOutput").innerHTML =
+                "Data saved successfully!";
+        }
+
+        function getLocal() {
+            let data = localStorage.getItem("studentName");
+
+            document.getElementById("localOutput").innerHTML =
+                data === null ? "No data found" : "Stored Name: " + data;
+        }
+
+        function removeLocal() {
+            localStorage.removeItem("studentName");
+
+            document.getElementById("localOutput").innerHTML =
+                "Data removed successfully!";
+        }
+
+        function clearLocal() {
+            localStorage.clear();
+
+            document.getElementById("localOutput").innerHTML =
+                "All local storage data cleared!";
+        }
+
+
+        // SESSION STORAGE
+
+        function saveSession() {
+            let course = document.getElementById("sessionInput").value;
+
+            if (course === "") {
+                alert("Please enter your course");
+                return;
+            }
+
+            sessionStorage.setItem("studentCourse", course);
+
+            document.getElementById("sessionOutput").innerHTML =
+                "Data saved successfully!";
+        }
+
+        function getSession() {
+            let data = sessionStorage.getItem("studentCourse");
+
+            document.getElementById("sessionOutput").innerHTML =
+                data === null ? "No data found" : "Stored Course: " + data;
+        }
+
+        function removeSession() {
+            sessionStorage.removeItem("studentCourse");
+
+            document.getElementById("sessionOutput").innerHTML =
+                "Data removed successfully!";
+        }
+
+        function clearSession() {
+            sessionStorage.clear();
+
+            document.getElementById("sessionOutput").innerHTML =
+                "All session storage data cleared!";
+        }
+
+    </script>
+
+</body>
+</html>

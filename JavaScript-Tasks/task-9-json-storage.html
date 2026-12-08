@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON and Browser Storage</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fce4ec;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c2185b;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 25px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #d8a0b5;
+        }
+
+        h2 {
+            color: #ad1457;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #d88ca9;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #880e4f;
+        }
+
+        .output {
+            background-color: #fce4ec;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JSON and Browser Storage</h1>
+
+    <div class="container">
+
+        <h2>Student Details</h2>
+
+        <input type="text" id="name" placeholder="Enter Student Name">
+
+        <input type="number" id="roll" placeholder="Enter Roll Number">
+
+        <input type="text" id="course" placeholder="Enter Course">
+
+        <br>
+
+        <button onclick="saveStudent()">Save Student</button>
+
+        <button onclick="getStudent()">Get Student</button>
+
+        <button onclick="removeStudent()">Remove Student</button>
+
+        <button onclick="clearStorage()">Clear Storage</button>
+
+        <h2>Output</h2>
+
+        <div class="output" id="output">
+            Student details will appear here.
+        </div>
+
+    </div>
+
+    <script>
+
+        // SAVE STUDENT DETAILS
+
+        function saveStudent() {
+
+            let name = document.getElementById("name").value;
+            let roll = document.getElementById("roll").value;
+            let course = document.getElementById("course").value;
+
+            if (name === "" || roll === "" || course === "") {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            // Creating JavaScript Object
+
+            let student = {
+                name: name,
+                rollNumber: roll,
+                course: course
+            };
+
+            // Convert Object into JSON String
+
+            let jsonData = JSON.stringify(student);
+
+            // Store JSON String in Local Storage
+
+            localStorage.setItem("studentDetails", jsonData);
+
+            document.getElementById("output").innerHTML =
+                "Student details saved successfully!\n\n" +
+                "JSON Data:\n" + jsonData;
+        }
+
+
+        // GET STUDENT DETAILS
+
+        function getStudent() {
+
+            let data = localStorage.getItem("studentDetails");
+
+            if (data === null) {
+                document.getElementById("output").innerHTML =
+                    "No student details found!";
+                return;
+            }
+
+            // Convert JSON String into JavaScript Object
+
+            let student = JSON.parse(data);
+
+            document.getElementById("output").innerHTML =
+                "Student Details:\n\n" +
+                "Name: " + student.name + "\n" +
+                "Roll Number: " + student.rollNumber + "\n" +
+                "Course: " + student.course;
+        }
+
+
+        // REMOVE STUDENT DETAILS
+
+        function removeStudent() {
+
+            localStorage.removeItem("studentDetails");
+
+            document.getElementById("output").innerHTML =
+                "Student details removed successfully!";
+        }
+
+
+        // CLEAR ALL LOCAL STORAGE DATA
+
+        function clearStorage() {
+
+            localStorage.clear();
+
+            document.getElementById("output").innerHTML =
+                "All local storage data cleared!";
+        }
+
+    </script>
+
+</body>
+</html>
