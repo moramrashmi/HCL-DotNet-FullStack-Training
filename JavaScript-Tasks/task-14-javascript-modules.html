@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Modules</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fce4ec;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c2185b;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #d8a0b5;
+        }
+
+        h2 {
+            color: #ad1457;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background: #d81b60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #880e4f;
+        }
+
+        .output {
+            background: #fce4ec;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            min-height: 30px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Modules</h1>
+
+    <div class="container">
+
+        <h2>1. Named Export and Import</h2>
+
+        <button id="addBtn">Addition</button>
+        <button id="subBtn">Subtraction</button>
+        <button id="mulBtn">Multiplication</button>
+        <button id="divBtn">Division</button>
+
+        <h2>2. Default Export and Import</h2>
+
+        <button id="greetBtn">Display Greeting</button>
+
+        <div class="output" id="output">
+            Output appears here.
+        </div>
+
+    </div>
+
+    <script type="module">
+
+        import {
+            add,
+            subtract,
+            multiply,
+            divide
+        } from "./math.js";
+
+        import greeting from "./greeting.js";
+
+        let output = document.getElementById("output");
+
+        document.getElementById("addBtn").addEventListener("click", function() {
+            output.innerHTML = "Addition: " + add(20, 10);
+        });
+
+        document.getElementById("subBtn").addEventListener("click", function() {
+            output.innerHTML = "Subtraction: " + subtract(20, 10);
+        });
+
+        document.getElementById("mulBtn").addEventListener("click", function() {
+            output.innerHTML = "Multiplication: " + multiply(20, 10);
+        });
+
+        document.getElementById("divBtn").addEventListener("click", function() {
+            output.innerHTML = "Division: " + divide(20, 10);
+        });
+
+        document.getElementById("greetBtn").addEventListener("click", function() {
+            output.innerHTML = greeting("Rashmi");
+        });
+
+    </script>
+
+</body>
+</html>

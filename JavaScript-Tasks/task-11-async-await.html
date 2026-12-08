@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Async and Await</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fce4ec;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c2185b;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #d8a0b5;
+        }
+
+        h2 {
+            color: #ad1457;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background: #d81b60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #880e4f;
+        }
+
+        .output {
+            background: #fce4ec;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            min-height: 25px;
+            white-space: pre-wrap;
+        }
+
+        hr {
+            margin: 25px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Async and Await</h1>
+
+    <div class="container">
+
+        <h2>1. Async Function</h2>
+        <p>An async function always returns a Promise.</p>
+
+        <button onclick="asyncExample()">Run Async Function</button>
+
+        <div class="output" id="output1">Output appears here.</div>
+
+        <hr>
+
+        <h2>2. Await Keyword</h2>
+        <p>Await waits for a Promise to settle before continuing.</p>
+
+        <button onclick="awaitExample()">Run Await</button>
+
+        <div class="output" id="output2">Output appears here.</div>
+
+        <hr>
+
+        <h2>3. Async and Await with Promise</h2>
+
+        <button onclick="promiseExample()">Run Promise Example</button>
+
+        <div class="output" id="output3">Output appears here.</div>
+
+        <hr>
+
+        <h2>4. Error Handling</h2>
+
+        <button onclick="errorExample(true)">Success Example</button>
+        <button onclick="errorExample(false)">Error Example</button>
+
+        <div class="output" id="output4">Output appears here.</div>
+
+        <hr>
+
+        <h2>5. Multiple Async Operations</h2>
+
+        <button onclick="multipleAsync()">Run Multiple Operations</button>
+
+        <div class="output" id="output5">Output appears here.</div>
+
+    </div>
+
+    <script>
+
+        // 1. ASYNC FUNCTION
+
+        async function asyncExample() {
+
+            let result = "Hello Rashmi!";
+
+            document.getElementById("output1").innerHTML =
+                result;
+
+        }
+
+
+        // 2. AWAIT KEYWORD
+
+        function delayMessage() {
+
+            return new Promise((resolve) => {
+
+                setTimeout(() => {
+                    resolve("Message received after 2 seconds!");
+                }, 2000);
+
+            });
+
+        }
+
+        async function awaitExample() {
+
+            document.getElementById("output2").innerHTML =
+                "Please wait...";
+
+            let result = await delayMessage();
+
+            document.getElementById("output2").innerHTML =
+                result;
+
+        }
+
+
+        // 3. ASYNC AND AWAIT WITH PROMISE
+
+        function getStudent() {
+
+            return new Promise((resolve) => {
+
+                setTimeout(() => {
+
+                    resolve({
+                        name: "Rashmi",
+                        course: "AI and Data Science",
+                        year: "Third Year"
+                    });
+
+                }, 2000);
+
+            });
+
+        }
+
+        async function promiseExample() {
+
+            document.getElementById("output3").innerHTML =
+                "Loading student details...";
+
+            let student = await getStudent();
+
+            document.getElementById("output3").innerHTML =
+                "Name: " + student.name +
+                "\nCourse: " + student.course +
+                "\nYear: " + student.year;
+
+        }
+
+
+        // 4. ERROR HANDLING USING TRY AND CATCH
+
+        async function errorExample(success) {
+
+            try {
+
+                let result = await new Promise((resolve, reject) => {
+
+                    setTimeout(() => {
+
+                        if (success) {
+                            resolve("Operation completed successfully!");
+                        } else {
+                            reject("Something went wrong!");
+                        }
+
+                    }, 1000);
+
+                });
+
+                document.getElementById("output4").innerHTML =
+                    result;
+
+            }
+
+            catch (error) {
+
+                document.getElementById("output4").innerHTML =
+                    "Error: " + error;
+
+            }
+
+        }
+
+
+        // 5. MULTIPLE ASYNC OPERATIONS
+
+        async function multipleAsync() {
+
+            document.getElementById("output5").innerHTML =
+                "Loading...";
+
+            let first = await Promise.resolve("HTML Completed");
+
+            let second = await Promise.resolve("CSS Completed");
+
+            let third = await Promise.resolve("JavaScript Completed");
+
+            document.getElementById("output5").innerHTML =
+                first + "\n" + second + "\n" + third;
+
+        }
+
+    </script>
+
+</body>
+</html>

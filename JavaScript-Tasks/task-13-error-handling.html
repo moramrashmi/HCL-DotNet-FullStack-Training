@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Error Handling</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fce4ec;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c2185b;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #d8a0b5;
+        }
+
+        h2 {
+            color: #ad1457;
+        }
+
+        input {
+            padding: 10px;
+            width: 90%;
+            margin: 8px 0;
+            border: 1px solid #d88ca9;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background: #d81b60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #880e4f;
+        }
+
+        .output {
+            background: #fce4ec;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            min-height: 25px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        hr {
+            margin: 25px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Error Handling</h1>
+
+    <div class="container">
+
+        <h2>1. Try and Catch</h2>
+
+        <button onclick="tryCatchExample()">Run Try Catch</button>
+
+        <div class="output" id="output1">
+            Output appears here.
+        </div>
+
+        <hr>
+
+        <h2>2. Finally Block</h2>
+
+        <button onclick="finallyExample()">Run Finally</button>
+
+        <div class="output" id="output2">
+            Output appears here.
+        </div>
+
+        <hr>
+
+        <h2>3. Throw Statement</h2>
+
+        <input type="number" id="age" placeholder="Enter your age">
+
+        <button onclick="checkAge()">Check Age</button>
+
+        <div class="output" id="output3">
+            Result appears here.
+        </div>
+
+        <hr>
+
+        <h2>4. Built-in Error</h2>
+
+        <button onclick="builtInError()">Generate Error</button>
+
+        <div class="output" id="output4">
+            Error appears here.
+        </div>
+
+        <hr>
+
+        <h2>5. Custom Error</h2>
+
+        <input type="number" id="marks" placeholder="Enter marks (0-100)">
+
+        <button onclick="customError()">Check Marks</button>
+
+        <div class="output" id="output5">
+            Result appears here.
+        </div>
+
+        <hr>
+
+        <h2>6. Error Object Properties</h2>
+
+        <button onclick="errorProperties()">Show Error Details</button>
+
+        <div class="output" id="output6">
+            Error details appear here.
+        </div>
+
+    </div>
+
+    <script>
+
+        // 1. TRY AND CATCH
+
+        function tryCatchExample() {
+
+            try {
+                let result = 10 / 0;
+
+                document.getElementById("output1").innerHTML =
+                    "Result: " + result;
+
+            }
+
+            catch (error) {
+
+                document.getElementById("output1").innerHTML =
+                    "Error: " + error.message;
+
+            }
+
+        }
+
+
+        // 2. FINALLY BLOCK
+
+        function finallyExample() {
+
+            try {
+
+                document.getElementById("output2").innerHTML =
+                    "Try block executed.";
+
+            }
+
+            catch (error) {
+
+                document.getElementById("output2").innerHTML =
+                    "Error: " + error.message;
+
+            }
+
+            finally {
+
+                document.getElementById("output2").innerHTML +=
+                    "\nFinally block always executes.";
+
+            }
+
+        }
+
+
+        // 3. THROW STATEMENT
+
+        function checkAge() {
+
+            let age = Number(document.getElementById("age").value);
+
+            try {
+
+                if (document.getElementById("age").value === "") {
+                    throw new Error("Please enter your age.");
+                }
+
+                if (age < 18) {
+                    throw new Error("You are not eligible.");
+                }
+
+                document.getElementById("output3").innerHTML =
+                    "You are eligible!";
+
+            }
+
+            catch (error) {
+
+                document.getElementById("output3").innerHTML =
+                    error.message;
+
+            }
+
+        }
+
+
+        // 4. BUILT-IN ERROR
+
+        function builtInError() {
+
+            try {
+
+                let result = undefinedVariable;
+
+                document.getElementById("output4").innerHTML = result;
+
+            }
+
+            catch (error) {
+
+                document.getElementById("output4").innerHTML =
+                    "Error Name: " + error.name +
+                    "\nError Message: " + error.message;
+
+            }
+
+        }
+
+
+        // 5. CUSTOM ERROR
+
+        function customError() {
+
+            let marks = Number(document.getElementById("marks").value);
+
+            try {
+
+                if (document.getElementById("marks").value === "") {
+                    throw new Error("Please enter marks.");
+                }
+
+                if (marks < 0 || marks > 100) {
+                    throw new Error("Marks must be between 0 and 100.");
+                }
+
+                document.getElementById("output5").innerHTML =
+                    "Valid Marks: " + marks;
+
+            }
+
+            catch (error) {
+
+                document.getElementById("output5").innerHTML =
+                    "Custom Error: " + error.message;
+
+            }
+
+        }
+
+
+        // 6. ERROR OBJECT PROPERTIES
+
+        function errorProperties() {
+
+            try {
+
+                throw new Error("This is a sample error.");
+
+            }
+
+            catch (error) {
+
+                document.getElementById("output6").innerHTML =
+                    "Name: " + error.name +
+                    "\nMessage: " + error.message;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

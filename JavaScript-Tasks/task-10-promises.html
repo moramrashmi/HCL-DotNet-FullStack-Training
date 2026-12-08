@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Promises</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fce4ec;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c2185b;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 20px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #d8a0b5;
+        }
+
+        h2 {
+            color: #ad1457;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #880e4f;
+        }
+
+        .output {
+            background-color: #fce4ec;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 5px;
+            min-height: 30px;
+            white-space: pre-wrap;
+        }
+
+        hr {
+            margin: 25px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Promises</h1>
+
+    <div class="container">
+
+        <h2>1. Promise Introduction</h2>
+
+        <p>A Promise represents the result of an asynchronous operation.</p>
+
+        <button onclick="createPromise()">Create Promise</button>
+
+        <div class="output" id="output1">
+            Promise output appears here.
+        </div>
+
+        <hr>
+
+        <h2>2. Promise Resolve and Reject</h2>
+
+        <button onclick="resolvePromise()">Resolve Promise</button>
+        <button onclick="rejectPromise()">Reject Promise</button>
+
+        <div class="output" id="output2">
+            Result appears here.
+        </div>
+
+        <hr>
+
+        <h2>3. Then and Catch</h2>
+
+        <button onclick="thenCatchExample()">Run Then and Catch</button>
+
+        <div class="output" id="output3">
+            Result appears here.
+        </div>
+
+        <hr>
+
+        <h2>4. Finally Method</h2>
+
+        <button onclick="finallyExample()">Run Finally</button>
+
+        <div class="output" id="output4">
+            Result appears here.
+        </div>
+
+        <hr>
+
+        <h2>5. Promise Chaining</h2>
+
+        <button onclick="chainingExample()">Run Promise Chaining</button>
+
+        <div class="output" id="output5">
+            Result appears here.
+        </div>
+
+        <hr>
+
+        <h2>6. Promise.all()</h2>
+
+        <button onclick="allExample()">Run Promise.all()</button>
+
+        <div class="output" id="output6">
+            Result appears here.
+        </div>
+
+        <hr>
+
+        <h2>7. Promise.race()</h2>
+
+        <button onclick="raceExample()">Run Promise.race()</button>
+
+        <div class="output" id="output7">
+            Result appears here.
+        </div>
+
+    </div>
+
+    <script>
+
+        // 1. PROMISE INTRODUCTION
+
+        function createPromise() {
+
+            let myPromise = new Promise((resolve, reject) => {
+
+                setTimeout(() => {
+                    resolve("Promise completed successfully!");
+                }, 2000);
+
+            });
+
+            document.getElementById("output1").innerHTML =
+                "Promise is pending...";
+
+            myPromise.then((result) => {
+                document.getElementById("output1").innerHTML = result;
+            });
+        }
+
+
+        // 2. RESOLVE AND REJECT
+
+        function resolvePromise() {
+
+            let promise = new Promise((resolve, reject) => {
+                resolve("Promise Fulfilled Successfully!");
+            });
+
+            promise.then((result) => {
+                document.getElementById("output2").innerHTML = result;
+            });
+        }
+
+        function rejectPromise() {
+
+            let promise = new Promise((resolve, reject) => {
+                reject("Promise Rejected!");
+            });
+
+            promise.catch((error) => {
+                document.getElementById("output2").innerHTML = error;
+            });
+        }
+
+
+        // 3. THEN AND CATCH
+
+        function thenCatchExample() {
+
+            let promise = new Promise((resolve, reject) => {
+
+                let success = true;
+
+                if (success) {
+                    resolve("Login Successful!");
+                } else {
+                    reject("Login Failed!");
+                }
+
+            });
+
+            promise
+                .then((result) => {
+                    document.getElementById("output3").innerHTML = result;
+                })
+                .catch((error) => {
+                    document.getElementById("output3").innerHTML = error;
+                });
+        }
+
+
+        // 4. FINALLY
+
+        function finallyExample() {
+
+            let promise = new Promise((resolve, reject) => {
+                resolve("Data Loaded Successfully!");
+            });
+
+            promise
+                .then((result) => {
+                    document.getElementById("output4").innerHTML = result;
+                })
+                .catch((error) => {
+                    document.getElementById("output4").innerHTML = error;
+                })
+                .finally(() => {
+                    document.getElementById("output4").innerHTML +=
+                        "\nFinally block executed!";
+                });
+        }
+
+
+        // 5. PROMISE CHAINING
+
+        function chainingExample() {
+
+            Promise.resolve(10)
+
+                .then((number) => {
+                    return number + 10;
+                })
+
+                .then((number) => {
+                    return number * 2;
+                })
+
+                .then((result) => {
+                    document.getElementById("output5").innerHTML =
+                        "Final Result: " + result;
+                })
+
+                .catch((error) => {
+                    document.getElementById("output5").innerHTML = error;
+                });
+        }
+
+
+        // 6. PROMISE.ALL
+
+        function allExample() {
+
+            let promise1 = Promise.resolve("HTML");
+            let promise2 = Promise.resolve("CSS");
+            let promise3 = Promise.resolve("JavaScript");
+
+            Promise.all([promise1, promise2, promise3])
+
+                .then((result) => {
+                    document.getElementById("output6").innerHTML =
+                        "All Promises Completed:\n" + result.join("\n");
+                })
+
+                .catch((error) => {
+                    document.getElementById("output6").innerHTML = error;
+                });
+        }
+
+
+        // 7. PROMISE.RACE
+
+        function raceExample() {
+
+            let promise1 = new Promise((resolve) => {
+                setTimeout(() => resolve("Promise 1 completed"), 3000);
+            });
+
+            let promise2 = new Promise((resolve) => {
+                setTimeout(() => resolve("Promise 2 completed"), 1000);
+            });
+
+            Promise.race([promise1, promise2])
+
+                .then((result) => {
+                    document.getElementById("output7").innerHTML =
+                        "First completed: " + result;
+                });
+        }
+
+    </script>
+
+</body>
+</html>
