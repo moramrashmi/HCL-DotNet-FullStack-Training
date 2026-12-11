@@ -1,4 +1,4 @@
-"use strict";
+export {};
 class Animal {
     sound() {
         console.log("Animal makes a sound");
@@ -18,3 +18,4 @@ let dog = new Dog();
 let cat = new Cat();
 dog.sound();
 cat.sound();
+//# sourceMappingURL=task-4-method-overriding.js.map

@@ -1,4 +1,3 @@
-"use strict";
 class Animal {
     sound() {
         console.log("Animal makes sound");
@@ -19,3 +18,5 @@ let animal1 = new Dog();
 let animal2 = new Cat();
 animal1.sound();
 animal2.sound();
+export {};
+//# sourceMappingURL=task-8-polymorphism.js.map

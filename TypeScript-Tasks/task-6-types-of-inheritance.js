@@ -1,4 +1,4 @@
-"use strict";
+export {};
 // Single Inheritance
 class Animal {
     eat() {
@@ -33,3 +33,4 @@ puppy.play();
 let cat = new Cat();
 cat.eat();
 cat.meow();
+//# sourceMappingURL=task-6-types-of-inheritance.js.map

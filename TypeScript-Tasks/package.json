@@ -1,0 +1,14 @@
+
+{
+  "name": "typescript-tasks",
+  "version": "1.0.0",
+  "description": "HCL TypeScript Practice Tasks",
+  "main": "task-16-modules.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

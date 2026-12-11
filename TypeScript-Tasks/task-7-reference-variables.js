@@ -1,4 +1,3 @@
-"use strict";
 class Student {
     name;
     marks;
@@ -21,3 +20,5 @@ student1.display();
 student2.marks = 95;
 console.log("After changing:");
 student1.display();
+export {};
+//# sourceMappingURL=task-7-reference-variables.js.map

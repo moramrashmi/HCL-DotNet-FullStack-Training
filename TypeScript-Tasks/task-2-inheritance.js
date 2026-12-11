@@ -1,4 +1,4 @@
-"use strict";
+export {};
 // Parent Class
 class Person {
     name;
@@ -24,3 +24,4 @@ class Student extends Person {
 let student1 = new Student("Rashmi", 101);
 student1.displayName();
 student1.displayDetails();
+//# sourceMappingURL=task-2-inheritance.js.map

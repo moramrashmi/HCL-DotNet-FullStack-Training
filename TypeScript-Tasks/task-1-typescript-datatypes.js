@@ -1,4 +1,4 @@
-"use strict";
+export {};
 // 1. Number
 let studentAge = 21;
 let marks = 85.5;
@@ -48,3 +48,4 @@ console.log("Undefined:", undefinedValue);
 console.log("Unknown:", data);
 console.log("User ID:", userId);
 console.log("Complete Student:", s1);
+//# sourceMappingURL=task-1-typescript-datatypes.js.map
