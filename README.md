@@ -91,7 +91,31 @@ HCL Training Tasks - HTML, CSS and .NET Full Stack
 - `tsconfig.json`
 - `.gitignore`
 
-### Day 10 – TypeScript Decorators
-📅 **Date:** 11-12-2026
+### Day 10 – TypeScript E-commerce Project Practice(decorators)
+📅 **Date:** 11-12-2026  
+**Project:** `ecommerce/`
 
-- TypeScript Decorators
+**Topics Practiced:**
+- TypeScript Decorators (Class Decorators)
+- E-commerce project structure
+- TypeScript Classes and Objects
+- Product, User and Order types
+- Decorators
+- Models and Type Definitions
+
+**Files:**
+- `Products.ts`
+- `Users.ts`
+- `Orders.ts`
+- `ProductType.ts`
+- `UserType.ts`
+- `OrdersTypes.ts`
+- `main.ts`
+- `AuthUser.ts`
+- `Login.ts`
+- `subject.ts`
+
+### 🗓️ Training Holidays
+
+- **12-12-2026 (Saturday):** Second Saturday Holiday
+- **13-12-2026 (Sunday):** Sunday Holiday
