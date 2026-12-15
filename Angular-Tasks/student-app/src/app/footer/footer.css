@@ -1,0 +1,12 @@
+
+.footer {
+  background-color: #263b65;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 15px;
+}
+
+.footer p {
+  margin: 0;
+}
