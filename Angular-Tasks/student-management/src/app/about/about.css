@@ -1,0 +1,27 @@
+.about {
+  padding: 50px;
+  min-height: 350px;
+  background-color: #f4f6fa;
+}
+
+.about h2 {
+  color: #263b65;
+  text-align: center;
+}
+
+.about p {
+  text-align: center;
+  font-size: 17px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.about h3 {
+  color: #263b65;
+}
+
+.about ul {
+  width: fit-content;
+  margin: 20px auto;
+  line-height: 2;
+}

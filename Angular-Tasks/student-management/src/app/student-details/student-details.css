@@ -1,0 +1,29 @@
+.details {
+  text-align: center;
+  padding: 50px 20px;
+  background-color: #f4f6fa;
+  min-height: 350px;
+}
+
+.details h2 {
+  color: #263b65;
+}
+
+.details-card {
+  background: white;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 400px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.details-card button,
+.details button {
+  background-color: #263b65;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}

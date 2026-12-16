@@ -1,0 +1,21 @@
+.home {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f4f6fa;
+  min-height: 350px;
+}
+
+.home h2 {
+  color: #263b65;
+  font-size: 30px;
+}
+
+.home h3 {
+  color: #333;
+}
+
+.home p {
+  color: #555;
+  font-size: 17px;
+  line-height: 1.6;
+}

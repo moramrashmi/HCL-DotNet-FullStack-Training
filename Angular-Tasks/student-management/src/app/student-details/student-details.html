@@ -1,0 +1,18 @@
+<section class="details" *ngIf="student">
+  <h2>Student Details</h2>
+
+  <div class="details-card">
+    <h3>{{ student.name }}</h3>
+    <p><strong>Student ID:</strong> {{ student.id }}</p>
+    <p><strong>Roll Number:</strong> {{ student.rollNo }}</p>
+    <p><strong>Department:</strong> {{ student.department }}</p>
+    <p><strong>Year:</strong> {{ student.year }}</p>
+
+    <button routerLink="/students">Back to Students</button>
+  </div>
+</section>
+
+<section class="details" *ngIf="!student">
+  <h2>Student Not Found!</h2>
+  <button routerLink="/students">Back to Students</button>
+</section>

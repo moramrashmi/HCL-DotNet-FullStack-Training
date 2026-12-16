@@ -1,0 +1,16 @@
+<section class="students">
+  <h2>Our Students</h2>
+
+  <div class="filters">
+    <a routerLink="/students" [queryParams]="{}">All</a>
+    <a routerLink="/students" [queryParams]="{department: 'CSE'}">CSE</a>
+    <a routerLink="/students" [queryParams]="{department: 'ECE'}">ECE</a>
+    <a routerLink="/students" [queryParams]="{department: 'IT'}">IT</a>
+  </div>
+
+  <div class="student-list">
+    @for (student of filteredStudents; track student.id) {
+      <app-student-card [student]="student"></app-student-card>
+    }
+  </div>
+</section>
