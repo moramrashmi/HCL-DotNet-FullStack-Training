@@ -1,0 +1,17 @@
+.navbar {
+  min-height: 65px;
+}
+
+.navbar-brand {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-link {
+  color: white;
+  margin: 0 8px;
+}
+
+.nav-link:hover {
+  color: #ffc107;
+}

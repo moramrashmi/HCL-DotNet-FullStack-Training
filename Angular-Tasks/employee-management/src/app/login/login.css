@@ -1,0 +1,28 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 65vh;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 12px;
+}
+
+.login-card h2 {
+  color: #263b65;
+  font-weight: bold;
+}
+
+.credentials {
+  background-color: #f4f6fa;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.credentials p {
+  margin-bottom: 5px;
+}

@@ -1,0 +1,12 @@
+.unauthorized {
+  padding: 80px 20px;
+}
+
+.unauthorized h1 {
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.unauthorized h3 {
+  margin-bottom: 15px;
+}

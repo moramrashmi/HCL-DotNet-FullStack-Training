@@ -1,0 +1,17 @@
+.card {
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+h3 {
+  color: #263b65;
+  font-weight: bold;
+}
+
+.alert h2 {
+  font-weight: bold;
+}
+
+table {
+  text-align: center;
+}
