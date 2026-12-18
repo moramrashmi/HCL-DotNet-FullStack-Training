@@ -1,0 +1,111 @@
+
+<div class="container p-4">
+
+  <h2 class="text-center fw-bold mb-4">Employee List</h2>
+
+  <table class="table table-bordered table-striped table-hover">
+
+    <thead class="table-dark">
+      <tr>
+        <th>S.No</th>
+        <th>Name</th>
+        <th>Work Experience</th>
+        <th>Address</th>
+        <th>Company Details</th>
+        <th>Salary</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (index of allEmployee; track index.id) {
+        <tr appHighLight>
+          <td>{{ index.id }}</td>
+          <td>{{ index.name }}</td>
+          <td>{{ index.experience }}</td>
+          <td>{{ index.address }}</td>
+          <td>{{ index.companyDetails }}</td>
+          <td>₹{{ index.salary }}</td>
+          <td>
+            <button class="btn btn-primary btn-sm"
+                    (click)="viewDetails(index)">
+              View Details
+            </button>
+
+            <button class="btn btn-warning btn-sm ms-2"
+                    (click)="editEmployee(index)">
+              Edit
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+
+  </table>
+
+  @if (selectedEmployee) {
+    <div class="card mt-4">
+      <div class="card-header bg-primary text-white">
+        <h4>Employee Details</h4>
+      </div>
+
+      <div class="card-body">
+        <p><b>ID:</b> {{ selectedEmployee.id }}</p>
+        <p><b>Name:</b> {{ selectedEmployee.name }}</p>
+        <p><b>Experience:</b> {{ selectedEmployee.experience }}</p>
+        <p><b>Address:</b> {{ selectedEmployee.address }}</p>
+        <p><b>Company:</b> {{ selectedEmployee.companyDetails }}</p>
+        <p><b>Salary:</b> ₹{{ selectedEmployee.salary }}</p>
+
+        <button class="btn btn-danger"
+                (click)="closeDetails()">
+          Close
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (editEmployeeData) {
+    <div class="card mt-4">
+      <div class="card-header bg-warning">
+        <h4>Edit Employee</h4>
+      </div>
+
+      <div class="card-body">
+
+        <label class="form-label">Employee Name</label>
+        <input class="form-control mb-3"
+               [(ngModel)]="editEmployeeData.name">
+
+        <label class="form-label">Experience</label>
+        <input class="form-control mb-3"
+               [(ngModel)]="editEmployeeData.experience">
+
+        <label class="form-label">Address</label>
+        <input class="form-control mb-3"
+               [(ngModel)]="editEmployeeData.address">
+
+        <label class="form-label">Company</label>
+        <input class="form-control mb-3"
+               [(ngModel)]="editEmployeeData.companyDetails">
+
+        <label class="form-label">Salary</label>
+        <input type="number"
+               class="form-control mb-3"
+               [(ngModel)]="editEmployeeData.salary">
+
+        <button class="btn btn-success me-2"
+                (click)="updateEmployee()">
+          Update
+        </button>
+
+        <button class="btn btn-danger"
+                (click)="closeDetails()">
+          Cancel
+        </button>
+
+      </div>
+    </div>
+  }
+
+</div>

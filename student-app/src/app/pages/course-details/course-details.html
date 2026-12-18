@@ -1,0 +1,47 @@
+
+<div class="container p-4">
+
+  <h2 class="text-center fw-bold mb-4">Course Details</h2>
+
+  <table class="table table-bordered table-striped table-hover">
+
+    <thead class="table-dark">
+      <tr>
+        <th>S.No</th>
+        <th>Course Name</th>
+        <th>Duration</th>
+        <th>Course Fee</th>
+        <th>Admission Fee</th>
+        <th>Total Fee</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (index of allCourses; track index.id) {
+        <tr [ngSwitch]="index.status">
+
+          <td>{{ index.id }}</td>
+          <td>{{ index.courseName }}</td>
+          <td>{{ index.duration }}</td>
+          <td>₹{{ index.courseFee }}</td>
+          <td>₹{{ index.admissionFee }}</td>
+          <td>₹{{ index.totalFee }}</td>
+
+          <td>
+            <span *ngSwitchCase="'Available'" class="badge bg-success">
+              {{ index.status }}
+            </span>
+
+            <span *ngSwitchCase="'Unavailable'" class="badge bg-danger">
+              {{ index.status }}
+            </span>
+          </td>
+
+        </tr>
+      }
+    </tbody>
+
+  </table>
+
+</div>

@@ -1,0 +1,45 @@
+
+<div class="container p-4">
+
+  <h2 class="text-center fw-bold mb-4">Student List</h2>
+
+  <table class="table table-bordered table-striped table-hover">
+
+    <thead class="table-dark">
+      <tr>
+        <th>S.No</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Roll No</th>
+        <th>Phone No</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (index of allStudent; track index.id) {
+        <tr [ngSwitch]="index.result">
+
+          <td>{{ index.id }}</td>
+          <td>{{ index.name }}</td>
+          <td>{{ index.email }}</td>
+          <td>{{ index.rollNo }}</td>
+          <td>{{ index.phoneNo }}</td>
+
+          <td>
+            <span *ngSwitchCase="'Pass'" class="badge bg-success">
+              {{ index.result }}
+            </span>
+
+            <span *ngSwitchCase="'Fail'" class="badge bg-danger">
+              {{ index.result }}
+            </span>
+          </td>
+
+        </tr>
+      }
+    </tbody>
+
+  </table>
+
+</div>
