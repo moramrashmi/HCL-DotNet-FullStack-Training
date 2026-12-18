@@ -1,0 +1,21 @@
+
+.footer {
+  background-color: #212529;
+  color: white;
+  padding: 30px 15px;
+  margin-top: 50px;
+}
+
+.footer h5 {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.footer p {
+  margin: 8px 0;
+}
+
+.copyright {
+  font-size: 13px;
+  color: #adb5bd;
+}

@@ -1,0 +1,74 @@
+
+<div class="container py-4">
+
+  <div class="text-center mb-4">
+    <h1 class="main-title">Movie Ticket Booking</h1>
+    <p class="text-muted">Book your favourite movie tickets online!</p>
+  </div>
+
+  <div class="card shadow-sm p-3 mb-4">
+    <h5 class="mb-3">Filter Movies</h5>
+
+    <div class="row g-3">
+
+      <div class="col-md-4">
+        <label class="form-label">Select Language</label>
+        <select class="form-select" [(ngModel)]="selectedLanguage">
+          <option *ngFor="let language of languages" [value]="language">
+            {{ language }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Select Status</label>
+        <select class="form-select" [(ngModel)]="selectedStatus">
+          <option value="All">All Movies</option>
+          <option value="Now Showing">Now Showing</option>
+          <option value="Coming Soon">Coming Soon</option>
+          <option value="Housefull">Housefull</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Show Timing</label>
+        <select class="form-select" [(ngModel)]="selectedShowTime">
+          <option *ngFor="let time of showTimings" [value]="time">
+            {{ time }}
+          </option>
+        </select>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    Selected Show Time: <strong>{{ selectedShowTime }}</strong>
+  </div>
+
+  <div class="row g-4" *ngIf="filteredMovies.length > 0">
+
+    <div class="col-12 col-sm-6 col-lg-3"
+         *ngFor="let movie of filteredMovies">
+
+      <app-movie-card
+        [movie]="movie"
+        (book)="bookTicket($event)">
+      </app-movie-card>
+
+    </div>
+
+  </div>
+
+  <div *ngIf="filteredMovies.length === 0"
+       class="alert alert-warning text-center">
+    <h4>No Movies Found!</h4>
+    <p>Try selecting a different language or status.</p>
+  </div>
+
+  <div *ngIf="selectedMovie" class="card shadow p-3 mt-4">
+    <h4>Last Booked Movie</h4>
+    <pre>{{ selectedMovie | json }}</pre>
+  </div>
+
+</div>
