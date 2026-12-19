@@ -1,0 +1,84 @@
+
+<section class="episodes-page">
+  <div class="container">
+
+    <a [routerLink]="['/shows', showId]" class="back-link">
+      ← Back to {{ showName || 'Show Details' }}
+    </a>
+
+    <div class="episodes-heading">
+      <span class="section-label">SCREENVERSE COLLECTION</span>
+      <h1>{{ showName }} <span>Episodes</span></h1>
+      <p>Explore every episode of your favourite series.</p>
+    </div>
+
+    <div class="season-filter" *ngIf="!loading && episodes.length">
+      <label for="season">Select Season</label>
+      <select id="season" class="form-select"
+        [(ngModel)]="selectedSeason">
+        <option *ngFor="let season of seasons" [value]="season">
+          {{ season === 'All' ? 'All Seasons' : 'Season ' + season }}
+        </option>
+      </select>
+      <span>{{ filteredEpisodes.length }} episodes</span>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">
+      <div class="spinner-border"></div>
+      <p>Loading episodes...</p>
+    </div>
+
+    <div class="error-state" *ngIf="!loading && errorMessage">
+      <p>{{ errorMessage }}</p>
+      <button class="btn btn-outline-light" (click)="loadEpisodes()">
+        Try Again
+      </button>
+    </div>
+
+    <div class="row g-4" *ngIf="!loading && !errorMessage && filteredEpisodes.length">
+
+      <div class="col-lg-4 col-md-6"
+        *ngFor="let episode of filteredEpisodes; trackBy: trackByEpisodeId">
+
+        <div class="card episode-card h-100">
+
+          <img
+            [src]="episode.image?.medium || 'https://placehold.co/500x280/211d35/c4b5fd?text=Episode'"
+            [alt]="episode.name"
+            class="card-img-top episode-image"
+          />
+
+          <div class="card-body">
+
+            <span class="episode-number">
+              S{{ episode.season }} · E{{ episode.number ?? '?' }}
+            </span>
+
+            <h5 class="card-title">{{ episode.name }}</h5>
+
+            <p class="episode-date">
+              {{ episode.airdate || 'Air date unavailable' }}
+            </p>
+
+            <p class="episode-runtime">
+              {{ episode.runtime | runtimeFormat }}
+            </p>
+
+            <p class="card-text">
+              {{ episode.summary | shortDescription:130 }}
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="empty-state"
+      *ngIf="!loading && !errorMessage && filteredEpisodes.length === 0">
+      <h3>No Episodes Found</h3>
+      <p>There are no episodes available for this selection.</p>
+    </div>
+
+  </div>
+</section>

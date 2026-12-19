@@ -1,0 +1,26 @@
+<article class="show-card">
+  <div class="poster-wrapper">
+    <img
+      [src]="show.image?.medium || 'https://placehold.co/300x450/211d35/c4b5fd?text=No+Poster'"
+      [alt]="show.name"
+      class="show-poster"
+    />
+    <span class="rating-badge">
+      ★ {{ show.rating.average ?? 'N/A' }}
+    </span>
+  </div>
+
+  <div class="show-info">
+    <h3>{{ show.name }}</h3>
+    <p>{{ show.language || 'Language unavailable' }}</p>
+    <div class="show-genres">{{ show.genres | genreFormat }}</div>
+    <p>{{ show.rating.average | ratingStatus }}</p>
+    <p>{{ show.runtime | runtimeFormat }}</p>
+    <p>{{ show.status | showStatus }}</p>
+    <p>{{ show.summary | shortDescription:100 }}</p>
+
+    <a [routerLink]="['/shows', show.id]" class="details-link">
+      View Details →
+    </a>
+  </div>
+</article>

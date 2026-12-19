@@ -1,0 +1,115 @@
+
+<section class="shows-page">
+  <div class="container">
+
+    <div class="shows-heading">
+      <span class="section-label">DISCOVER YOUR NEXT FAVOURITE</span>
+      <h1>Explore <span>Shows</span></h1>
+      <p>Find something amazing to watch tonight.</p>
+    </div>
+
+    <!-- Search -->
+    <div class="filter-panel">
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="text"
+          placeholder="Search TV shows..."
+          [(ngModel)]="searchText"
+          (ngModelChange)="onSearchChange($event)"
+        />
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-grid">
+
+        <div>
+          <label>Genre</label>
+          <select class="form-select"
+            [(ngModel)]="selectedGenre">
+            <option *ngFor="let genre of genres" [value]="genre">
+              {{ genre }}
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label>Language</label>
+          <select class="form-select"
+            [(ngModel)]="selectedLanguage">
+            <option *ngFor="let language of languages" [value]="language">
+              {{ language }}
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label>Rating</label>
+          <select class="form-select"
+            [(ngModel)]="selectedRating">
+            <option value="All">All Ratings</option>
+            <option value="9">9+ Excellent</option>
+            <option value="8">8+ Great</option>
+            <option value="7">7+ Good</option>
+            <option value="6">6+ Average</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Status</label>
+          <select class="form-select"
+            [(ngModel)]="selectedStatus">
+            <option *ngFor="let status of statuses" [value]="status">
+              {{ status }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-state" *ngIf="loading">
+      <div class="spinner-border"></div>
+      <p>Finding your next favourite show...</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-state" *ngIf="!loading && errorMessage">
+      <p>{{ errorMessage }}</p>
+      <button class="btn btn-outline-light" (click)="loadShows()">
+        Try Again
+      </button>
+    </div>
+
+    <!-- Results -->
+    <ng-container *ngIf="!loading && !errorMessage">
+
+      <div class="results-heading" *ngIf="filteredShows.length > 0">
+        <h2>All Shows</h2>
+        <span>{{ filteredShows.length }} titles found</span>
+      </div>
+
+      <div class="shows-grid" *ngIf="filteredShows.length > 0">
+        <app-show-card
+          *ngFor="let show of filteredShows; trackBy: trackByShowId"
+          [show]="show">
+        </app-show-card>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="filteredShows.length === 0">
+        <div class="empty-icon">⌕</div>
+        <h3>No Shows Found</h3>
+        <p>Try changing your search or filters.</p>
+        <button
+          class="btn btn-outline-light"
+          (click)="searchText=''; resetFilters(); loadShows()">
+          Clear Filters
+        </button>
+      </div>
+
+    </ng-container>
+
+  </div>
+</section>

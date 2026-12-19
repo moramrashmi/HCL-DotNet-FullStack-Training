@@ -1,0 +1,102 @@
+
+<section class="details-page" *ngIf="!loading && show">
+
+  <div class="container">
+
+    <a routerLink="/shows" class="back-link">← Back to Shows</a>
+
+    <div class="details-layout">
+
+      <!-- Poster -->
+      <div class="details-poster">
+        <img
+          [src]="show.image?.original || show.image?.medium || 'https://placehold.co/400x600/211d35/c4b5fd?text=No+Poster'"
+          [alt]="show.name"
+        />
+      </div>
+
+      <!-- Show Information -->
+      <div class="details-content">
+
+        <span class="details-label">SCREENVERSE ORIGINAL DISCOVERY</span>
+
+        <h1>{{ show.name }}</h1>
+
+        <div class="details-rating">
+          ★ {{ show.rating.average ?? 'Not Rated' }}
+          <span>{{ show.rating.average | ratingStatus }}</span>
+        </div>
+
+        <p class="details-summary" [innerHTML]="show.summary || 'No description available.'"></p>
+
+        <div class="details-meta">
+
+          <div class="meta-item">
+            <span>LANGUAGE</span>
+            <strong>{{ show.language || 'Not Available' }}</strong>
+          </div>
+
+          <div class="meta-item">
+            <span>GENRES</span>
+            <strong>{{ show.genres | genreFormat }}</strong>
+          </div>
+
+          <div class="meta-item">
+            <span>STATUS</span>
+            <strong>{{ show.status | showStatus }}</strong>
+          </div>
+
+          <div class="meta-item">
+            <span>RUNTIME</span>
+            <strong>{{ show.runtime | runtimeFormat }}</strong>
+          </div>
+
+          <div class="meta-item">
+            <span>PREMIERED</span>
+            <strong>{{ show.premiered || 'Not Available' }}</strong>
+          </div>
+
+          <div class="meta-item">
+            <span>NETWORK</span>
+            <strong>{{ show.network?.name || show.webChannel?.name || 'Not Available' }}</strong>
+          </div>
+
+        </div>
+
+        <div class="details-actions">
+
+          <a
+            [routerLink]="['/shows', show.id, 'episodes']"
+            class="episodes-button">
+            Explore Episodes →
+          </a>
+
+          <a
+            *ngIf="show.officialSite"
+            [href]="show.officialSite"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="website-button">
+            Official Website ↗
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Loading -->
+<div class="details-message" *ngIf="loading">
+  <div class="spinner-border"></div>
+  <p>Loading show details...</p>
+</div>
+
+<!-- Error -->
+<div class="details-message" *ngIf="!loading && errorMessage">
+  <h3>Something went wrong</h3>
+  <p>{{ errorMessage }}</p>
+  <a routerLink="/shows">Back to Shows</a>
+</div>

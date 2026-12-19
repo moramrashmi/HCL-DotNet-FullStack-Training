@@ -1,0 +1,19 @@
+
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #171625;
+  color: #f5f3ff;
+  font-family: Arial, sans-serif;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+/* You can add global styles to this file, and also import other style files */

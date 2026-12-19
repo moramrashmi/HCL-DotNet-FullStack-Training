@@ -1,0 +1,24 @@
+
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({
+  name: 'showStatus',
+  standalone: true
+})
+export class ShowStatusPipe implements PipeTransform {
+
+  transform(status: string | null): string {
+    if (!status) {
+      return 'Status Unknown';
+    }
+
+    const statusMap: Record<string, string> = {
+      'Running': 'Currently Airing',
+      'Ended': 'Series Completed',
+      'To Be Determined': 'Status Pending',
+      'In Development': 'Under Development'
+    };
+
+    return statusMap[status] ?? status;
+  }
+}
