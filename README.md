@@ -119,3 +119,69 @@ HCL Training Tasks - HTML, CSS and .NET Full Stack
 
 - **12-12-2026 (Saturday):** Second Saturday Holiday
 - **13-12-2026 (Sunday):** Sunday Holiday
+
+### Day 11 – Angular Routing and Reusable Components
+📅 **Date:** 15-12-2026  
+**Project:** Student Management Application  
+**Folder:** `Angular-Tasks/student-management/`
+
+**Topics Covered:**
+- Angular Routing
+- RouterLink and RouterOutlet
+- Reusable Components
+- Dynamic Route Parameters
+- Query Parameters
+- ActivatedRoute
+- Student Data Management
+
+### Day 12 – Angular E-commerce Class Practice
+📅 **Date:** 16-12-2026  
+**Project:** E-commerce Application  
+**Folder:** `Angular-Tasks/ecommerce/`
+
+**Topics Practiced:**
+- Angular E-commerce Application
+- Project Structure
+- Class Practice
+
+### Day 13 – Angular Movie Booking Application
+📅 **Date:** 17-12-2026  
+**Project:** Movie Booking Application  
+**Folder:** `Angular-Tasks/movie-booking-app/`
+
+**Topics Covered:**
+- Angular Directives
+- Structural Directives
+- Attribute Directives
+- Custom Directives
+- Built-in Pipes
+- Custom Pipes
+- Bootstrap CSS
+- Responsive UI
+- Movie Filtering and Booking
+
+### Day 14 – Angular TV Series Explorer Application
+📅 **Date:** 18-12-2026  
+**Project:** ScreenVerse – TV Series Explorer  
+**Folder:** `Angular-Tasks/tv-series-explorer/`
+
+**Technologies Used:**
+- Angular
+- TypeScript
+- Bootstrap
+- HTML and CSS
+- TVmaze REST API
+
+**Topics Covered:**
+- Angular HTTP Client
+- Services and Dependency Injection
+- REST API Integration
+- Search Shows API
+- Show Details API
+- Episodes API
+- Angular Routing
+- Custom Pipes
+- Reusable Show Card Component
+- Search and Multiple Filters
+- Season-wise Episode Filtering
+- Loading and Error Handling
