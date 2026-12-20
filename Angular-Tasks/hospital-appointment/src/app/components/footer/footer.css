@@ -1,0 +1,31 @@
+.hospital-footer {
+  background: #123746;
+  color: #ffffff;
+  padding: 42px 0 18px;
+}
+
+.hospital-footer h4 {
+  color: #8ce0d7;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.hospital-footer h5 {
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.hospital-footer p {
+  color: #c0d1d5;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.15);
+  text-align: center;
+  padding-top: 18px;
+  margin-top: 20px;
+  color: #a9c0c5;
+  font-size: 12px;
+}

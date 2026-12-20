@@ -1,0 +1,42 @@
+<section class="appointments-page">
+  <div class="container">
+
+    <div class="page-heading">
+      <span>MEDICARE+ PATIENT PORTAL</span>
+      <h1>Appointment <strong>Management</strong></h1>
+      <p>Book, manage and track your hospital appointments.</p>
+    </div>
+
+    <app-appointment-summary
+      [appointments]="appointments">
+    </app-appointment-summary>
+
+    <div class="parent-actions">
+      <button class="btn btn-outline-info"
+        (click)="clearForm()">
+        Clear Appointment Form
+      </button>
+
+      <button class="btn btn-outline-secondary"
+        (click)="focusPatientName()">
+        Focus Patient Name
+      </button>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <app-appointment-form
+          (appointmentBooked)="receiveAppointment($event)">
+        </app-appointment-form>
+      </div>
+
+      <div class="col-lg-5">
+        <app-appointment-list
+          [appointments]="appointments"
+          (cancelAppointmentEvent)="cancelAppointment($event)">
+        </app-appointment-list>
+      </div>
+    </div>
+
+  </div>
+</section>

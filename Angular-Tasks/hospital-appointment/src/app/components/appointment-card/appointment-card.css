@@ -1,0 +1,82 @@
+.patient-card {
+  padding: 20px;
+  margin-bottom: 18px;
+  background: #ffffff;
+  border: 1px solid #e4edef;
+  border-radius: 14px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.patient-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(30, 70, 85, 0.08);
+}
+
+.patient-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #edf1f2;
+}
+
+.appointment-id {
+  color: #07838c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.patient-card-header h5 {
+  color: #183d50;
+  font-weight: 800;
+  margin: 7px 0 0;
+}
+
+.patient-details {
+  padding: 15px 0;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.detail-row span {
+  color: #84939b;
+}
+
+.detail-row strong {
+  color: #294958;
+  text-align: right;
+}
+
+.cancel-btn {
+  width: 100%;
+  padding: 9px;
+  color: #dc3545;
+  border: 1px solid #dc3545;
+  font-weight: 700;
+}
+
+.cancel-btn:hover:not(:disabled) {
+  color: white;
+  background: #dc3545;
+}
+
+.cancel-btn:disabled {
+  color: #ffffff;
+  background: #a6a6a6;
+  border-color: #a6a6a6;
+  opacity: 0.8;
+}
+
+@media (max-width: 480px) {
+  .patient-card {
+    padding: 15px;
+  }
+}

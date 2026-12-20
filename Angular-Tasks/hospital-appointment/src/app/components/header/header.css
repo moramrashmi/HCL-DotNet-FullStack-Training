@@ -1,0 +1,20 @@
+.navbar {
+  background: linear-gradient(110deg, #075d68, #07838c) !important;
+  padding: 16px 0;
+  box-shadow: 0 4px 18px rgba(0, 70, 80, 0.12);
+}
+
+.navbar-brand {
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+
+.nav-link {
+  font-weight: 600;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #b8f1e9 !important;
+}

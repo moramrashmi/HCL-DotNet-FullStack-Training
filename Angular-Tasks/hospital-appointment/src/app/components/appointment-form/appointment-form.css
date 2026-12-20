@@ -1,0 +1,96 @@
+.booking-panel {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 18px;
+  border: 1px solid #e2ecef;
+  box-shadow: 0 12px 35px rgba(25, 65, 80, 0.07);
+}
+
+.form-eyebrow {
+  color: #07838c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.form-heading h2 {
+  color: #183d50;
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+.form-heading p {
+  color: #788994;
+  margin-bottom: 28px;
+}
+
+.form-label {
+  color: #294958;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-control,
+.form-select {
+  min-height: 45px;
+  border: 1px solid #dce6e9;
+  border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #07838c;
+  box-shadow: 0 0 0 3px rgba(7, 131, 140, 0.1);
+}
+
+.error-text {
+  display: block;
+  color: #dc3545;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.preview-box {
+  background: #edf8f8;
+  padding: 15px;
+  border-radius: 9px;
+}
+
+.preview-box span {
+  color: #07838c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.preview-box p {
+  margin: 5px 0 0;
+  color: #183d50;
+  font-weight: 700;
+}
+
+.submit-btn {
+  background: #087f8c;
+  color: white;
+  padding: 11px 20px;
+  font-weight: 700;
+}
+
+.submit-btn:hover {
+  background: #075d68;
+  color: white;
+}
+
+.submit-btn:disabled {
+  opacity: 0.55;
+}
+
+.reset-btn {
+  border: 1px solid #087f8c;
+  color: #087f8c;
+  padding: 11px 20px;
+}
+
+.reset-btn:hover {
+  background: #edf8f8;
+}

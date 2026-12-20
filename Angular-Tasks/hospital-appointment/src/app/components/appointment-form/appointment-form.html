@@ -1,0 +1,252 @@
+<div class="booking-panel">
+  <div class="form-heading">
+    <span class="form-eyebrow">MEDICARE+ • PATIENT SERVICES</span>
+    <h2>Book Your Appointment</h2>
+    <p>Complete the details below to schedule your consultation.</p>
+  </div>
+
+  <form #appointmentForm="ngForm"
+        (ngSubmit)="submitAppointment(appointmentForm)">
+
+    <div class="row g-3">
+
+      <!-- Patient Name -->
+      <div class="col-md-6">
+        <label class="form-label">Patient Name *</label>
+        <input #patientNameInput
+          type="text"
+          class="form-control"
+          name="patientName"
+          [(ngModel)]="appointment.patientName"
+          #patientName="ngModel"
+          required minlength="3"
+          placeholder="Enter full name">
+
+        <small class="error-text"
+          *ngIf="patientName.invalid && patientName.touched">
+          Name must contain at least 3 characters.
+        </small>
+      </div>
+
+      <!-- Email -->
+      <div class="col-md-6">
+        <label class="form-label">Email Address *</label>
+        <input type="email"
+          class="form-control"
+          name="email"
+          [(ngModel)]="appointment.email"
+          #email="ngModel"
+          required email
+          placeholder="example@email.com">
+
+        <small class="error-text"
+          *ngIf="email.invalid && email.touched">
+          Enter a valid email address.
+        </small>
+      </div>
+
+      <!-- Phone -->
+      <div class="col-md-6">
+        <label class="form-label">Phone Number *</label>
+        <input type="tel"
+          class="form-control"
+          name="phone"
+          [(ngModel)]="appointment.phone"
+          #phone="ngModel"
+          required pattern="[0-9]{10}"
+          maxlength="10"
+          placeholder="10-digit mobile number">
+
+        <small class="error-text"
+          *ngIf="phone.invalid && phone.touched">
+          Enter exactly 10 digits.
+        </small>
+      </div>
+
+      <!-- Age -->
+      <div class="col-md-6">
+        <label class="form-label">Age *</label>
+        <input type="number"
+          class="form-control"
+          name="age"
+          [(ngModel)]="appointment.age"
+          #age="ngModel"
+          required min="1" max="120"
+          placeholder="Enter age">
+
+        <small class="error-text"
+          *ngIf="age.invalid && age.touched">
+          Age must be between 1 and 120.
+        </small>
+      </div>
+
+      <!-- Gender -->
+      <div class="col-12">
+        <label class="form-label d-block">Gender *</label>
+
+        <div class="form-check form-check-inline">
+          <input class="form-check-input"
+            type="radio" name="gender"
+            value="Male"
+            [(ngModel)]="appointment.gender"
+            #gender="ngModel" required>
+          <label class="form-check-label">Male</label>
+        </div>
+
+        <div class="form-check form-check-inline">
+          <input class="form-check-input"
+            type="radio" name="gender"
+            value="Female"
+            [(ngModel)]="appointment.gender">
+          <label class="form-check-label">Female</label>
+        </div>
+
+        <div class="form-check form-check-inline">
+          <input class="form-check-input"
+            type="radio" name="gender"
+            value="Other"
+            [(ngModel)]="appointment.gender">
+          <label class="form-check-label">Other</label>
+        </div>
+
+        <small class="error-text"
+          *ngIf="gender.invalid && gender.touched">
+          Please select gender.
+        </small>
+      </div>
+
+      <!-- Department -->
+      <div class="col-md-6">
+        <label class="form-label">Department *</label>
+        <select class="form-select"
+          name="department"
+          [(ngModel)]="appointment.department"
+          #department="ngModel"
+          (ngModelChange)="updateDoctors()"
+          required>
+
+          <option value="">Choose Department</option>
+          <option *ngFor="let item of departments"
+            [value]="item">{{ item }}</option>
+        </select>
+
+        <small class="error-text"
+          *ngIf="department.invalid && department.touched">
+          Select a department.
+        </small>
+      </div>
+
+      <!-- Doctor -->
+      <div class="col-md-6">
+        <label class="form-label">Doctor Name *</label>
+        <select class="form-select"
+          name="doctorName"
+          [(ngModel)]="appointment.doctorName"
+          #doctor="ngModel"
+          required
+          [disabled]="!availableDoctors.length">
+
+          <option value="">Choose Doctor</option>
+          <option *ngFor="let item of availableDoctors"
+            [value]="item">{{ item }}</option>
+        </select>
+
+        <small class="error-text"
+          *ngIf="doctor.invalid && doctor.touched">
+          Select a doctor.
+        </small>
+      </div>
+
+      <!-- Date -->
+      <div class="col-md-6">
+        <label class="form-label">Appointment Date *</label>
+        <input type="date"
+          class="form-control"
+          name="appointmentDate"
+          [(ngModel)]="appointment.appointmentDate"
+          #date="ngModel"
+          [min]="today" required>
+
+        <small class="error-text"
+          *ngIf="date.invalid && date.touched">
+          Select today or a future date.
+        </small>
+      </div>
+
+      <!-- Time -->
+      <div class="col-md-6">
+        <label class="form-label">Appointment Time *</label>
+        <input type="time"
+          class="form-control"
+          name="appointmentTime"
+          [(ngModel)]="appointment.appointmentTime"
+          #time="ngModel" required>
+
+        <small class="error-text"
+          *ngIf="time.invalid && time.touched">
+          Select appointment time.
+        </small>
+      </div>
+
+      <!-- Reason -->
+      <div class="col-12">
+        <label class="form-label">Reason for Visit *</label>
+        <textarea class="form-control"
+          rows="3"
+          name="reason"
+          [(ngModel)]="appointment.reason"
+          #reason="ngModel"
+          required minlength="10"
+          placeholder="Briefly describe your health concern...">
+        </textarea>
+
+        <small class="error-text"
+          *ngIf="reason.invalid && reason.touched">
+          Please enter at least 10 characters.
+        </small>
+      </div>
+
+      <!-- Terms -->
+      <div class="col-12">
+        <div class="form-check">
+          <input class="form-check-input"
+            type="checkbox"
+            name="termsAccepted"
+            [(ngModel)]="appointment.termsAccepted"
+            #terms="ngModel" required>
+
+          <label class="form-check-label">
+            I agree to the terms and conditions.
+          </label>
+        </div>
+
+        <small class="error-text"
+          *ngIf="terms.invalid && terms.touched">
+          Please accept the terms and conditions.
+        </small>
+      </div>
+
+      <!-- Live Preview -->
+      <div class="col-12 preview-box">
+        <span>LIVE PATIENT PREVIEW</span>
+        <p>{{ appointment.patientName || 'Patient name will appear here' }}</p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="col-12 d-flex gap-3 flex-wrap">
+        <button type="submit"
+          class="btn submit-btn"
+          [disabled]="appointmentForm.invalid">
+          Confirm Appointment →
+        </button>
+
+        <button type="button"
+          class="btn reset-btn"
+          (click)="resetAppointmentForm()">
+          Reset Form
+        </button>
+      </div>
+
+    </div>
+  </form>
+</div>
