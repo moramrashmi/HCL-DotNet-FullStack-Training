@@ -1,0 +1,37 @@
+
+using System;
+
+namespace BankingManagement
+{
+    public class Transaction
+    {
+        public int transactionId;
+        public string transactionType;
+        public decimal amount;
+        public DateTime transactionDate;
+        public decimal remainingBalance;
+
+        public Transaction(
+            int transactionId,
+            string transactionType,
+            decimal amount,
+            decimal remainingBalance)
+        {
+            this.transactionId = transactionId;
+            this.transactionType = transactionType;
+            this.amount = amount;
+            this.remainingBalance = remainingBalance;
+            this.transactionDate = DateTime.Now;
+        }
+
+        public void DisplayTransaction()
+        {
+            Console.WriteLine("--------------------------------");
+            Console.WriteLine($"Transaction ID : {transactionId}");
+            Console.WriteLine($"Type           : {transactionType}");
+            Console.WriteLine($"Amount         : Rs.{amount}");
+            Console.WriteLine($"Date           : {transactionDate}");
+            Console.WriteLine($"Balance        : Rs.{remainingBalance}");
+        }
+    }
+}

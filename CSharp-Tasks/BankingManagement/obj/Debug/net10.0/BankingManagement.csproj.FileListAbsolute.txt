@@ -1,0 +1,15 @@
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\bin\Debug\net10.0\BankingManagement.exe
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\bin\Debug\net10.0\BankingManagement.deps.json
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\bin\Debug\net10.0\BankingManagement.runtimeconfig.json
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\bin\Debug\net10.0\BankingManagement.dll
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\bin\Debug\net10.0\BankingManagement.pdb
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfoInputs.cache
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfo.cs
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.csproj.CoreCompileInputs.cache
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.sourcelink.json
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.dll
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\obj\Debug\net10.0\refint\BankingManagement.dll
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.pdb
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.genruntimeconfig.cache
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\BankingManagement\obj\Debug\net10.0\ref\BankingManagement.dll
