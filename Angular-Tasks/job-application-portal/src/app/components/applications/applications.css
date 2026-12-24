@@ -1,0 +1,228 @@
+
+.applications-page {
+  min-height: 100vh;
+  background: #f5f4fb;
+  padding-bottom: 60px;
+}
+
+.page-heading {
+  margin-bottom: 30px;
+}
+
+.heading-label {
+  color: #7557b9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.page-heading h2 {
+  color: #251b45;
+  font-size: 34px;
+  font-weight: 750;
+  margin-top: 10px;
+}
+
+.page-heading p {
+  color: #77718a;
+}
+
+.dashboard-card {
+  background: linear-gradient(135deg, #261b49, #6449a0);
+  color: white;
+  padding: 25px 30px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 25px rgba(48, 31, 90, 0.12);
+}
+
+.dashboard-card p {
+  margin-bottom: 5px;
+  color: #ddd3f6;
+}
+
+.dashboard-card h2 {
+  font-size: 35px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.dashboard-icon {
+  font-size: 35px;
+}
+
+.filter-section {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 18px rgba(40, 30, 70, 0.05);
+}
+
+.filter-section .form-control,
+.filter-section .form-select {
+  min-height: 48px;
+  border: 1px solid #e4def0;
+  border-radius: 9px;
+}
+
+.filter-section .form-control:focus,
+.filter-section .form-select:focus {
+  border-color: #8061c5;
+  box-shadow: 0 0 0 3px rgba(128, 97, 197, 0.12);
+}
+
+.application-card {
+  background: white;
+  height: 100%;
+  padding: 25px;
+  border: 1px solid #eeeaf5;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(40, 30, 70, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.application-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(40, 30, 70, 0.1);
+}
+
+.card-header-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.card-header-custom h4 {
+  color: #30234f;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.card-header-custom p {
+  color: #888197;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.experience-badge {
+  background: #eee9fb;
+  color: #634a9c;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.application-card hr {
+  border-color: #eeeaf5;
+  margin: 18px 0;
+}
+
+.application-info p {
+  color: #625c70;
+  font-size: 14px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.application-info strong {
+  color: #342a4d;
+}
+
+.skills-section {
+  font-size: 14px;
+  color: #342a4d;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.skill-badge {
+  background: #f0ecfa;
+  color: #674ca5;
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.btn-details {
+  background: #60449b;
+  color: white;
+  border: none;
+  padding: 10px 17px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-details:hover {
+  background: #412b75;
+  color: white;
+}
+
+.btn-delete {
+  background: #fff0f0;
+  color: #c43c4b;
+  border: 1px solid #f2d4d7;
+  padding: 10px 17px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-delete:hover {
+  background: #c43c4b;
+  color: white;
+}
+
+.empty-state {
+  background: white;
+  text-align: center;
+  padding: 65px 25px;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(40, 30, 70, 0.05);
+}
+
+.empty-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.empty-state h3 {
+  color: #30234f;
+  font-weight: 700;
+}
+
+.empty-state p {
+  color: #817a90;
+  margin: 12px 0 22px;
+}
+
+@media (max-width: 576px) {
+  .page-heading h2 {
+    font-size: 27px;
+  }
+
+  .application-card {
+    padding: 18px;
+  }
+
+  .card-header-custom {
+    flex-direction: column;
+  }
+}

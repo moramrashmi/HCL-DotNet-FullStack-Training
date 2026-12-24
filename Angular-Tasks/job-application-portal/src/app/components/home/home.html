@@ -1,0 +1,120 @@
+
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-lg-7">
+        <span class="hero-tag">YOUR CAREER STARTS HERE</span>
+
+        <h1>
+          Discover Your
+          <span>Next Opportunity.</span>
+        </h1>
+
+        <p class="hero-description">
+          Take the next step in your professional journey.
+          Apply for opportunities, showcase your skills and
+          move closer to your dream career with JobSphere.
+        </p>
+
+        <div class="hero-actions">
+          <a routerLink="/apply" class="btn btn-primary apply-btn">
+            Apply Now →
+          </a>
+
+          <a routerLink="/applications" class="btn explore-btn">
+            View Applications
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <span>✦</span> One application. Multiple possibilities.
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="hero-visual">
+          <div class="visual-card main-card">
+            <div class="visual-icon">💼</div>
+            <h4>Build Your Future</h4>
+            <p>Your skills deserve the right opportunity.</p>
+
+            <div class="progress-label">
+              <span>Career Growth</span>
+              <span>100%</span>
+            </div>
+
+            <div class="progress">
+              <div class="progress-bar" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div class="floating-card">
+            <span>✨</span>
+            <div>
+              <strong>Dream Big</strong>
+              <small>Start applying today</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="categories-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span>EXPLORE CAREERS</span>
+      <h2>Find Your Career Path</h2>
+      <p>Explore opportunities across different professional domains.</p>
+    </div>
+
+    <div class="row g-4">
+      @for (category of categories; track category.name) {
+        <div class="col-md-6 col-lg-4">
+          <div class="category-card">
+            <div class="category-icon">{{ category.icon }}</div>
+            <h5>{{ category.name }}</h5>
+            <p>{{ category.jobs }}</p>
+            <a routerLink="/apply">Apply for this role →</a>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>
+
+<section class="features-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span>WHY JOBSPHERE?</span>
+      <h2>A Smarter Way to Apply</h2>
+    </div>
+
+    <div class="row g-4">
+      @for (feature of features; track feature.title) {
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon">{{ feature.icon }}</div>
+            <h5>{{ feature.title }}</h5>
+            <p>{{ feature.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container text-center">
+    <h2>Ready to Take the Next Step?</h2>
+    <p>Your next opportunity could begin with one application.</p>
+    <a routerLink="/apply" class="btn cta-btn">Start Your Application →</a>
+  </div>
+</section>

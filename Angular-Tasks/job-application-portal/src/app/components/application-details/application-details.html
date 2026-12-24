@@ -1,0 +1,217 @@
+
+<div class="details-page">
+
+  <div class="container py-5">
+
+    <a routerLink="/applications" class="back-link">
+      ← Back to Applications
+    </a>
+
+    @if (application) {
+
+      <div class="details-header">
+        <span class="details-label">APPLICATION PROFILE</span>
+        <h2>{{ application.personalInformation.fullName }}</h2>
+        <p>JobSphere Application Details</p>
+      </div>
+
+      <div class="details-card">
+
+        <h4>Personal Information</h4>
+
+        <div class="row">
+
+          <div class="col-md-6 detail-item">
+            <label>Email</label>
+            <p>{{ application.personalInformation.email }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>Phone</label>
+            <p>{{ application.personalInformation.phone }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>Date of Birth</label>
+            <p>{{ application.personalInformation.dateOfBirth }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>Gender</label>
+            <p>{{ application.personalInformation.gender }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>City</label>
+            <p>{{ application.personalInformation.city }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>PIN Code</label>
+            <p>{{ application.personalInformation.pinCode }}</p>
+          </div>
+
+          <div class="col-12 detail-item">
+            <label>Address</label>
+            <p>{{ application.personalInformation.address }}</p>
+          </div>
+
+        </div>
+
+        <hr>
+
+        <h4>Educational Information</h4>
+
+        <div class="row">
+
+          <div class="col-md-6 detail-item">
+            <label>Qualification</label>
+            <p>{{ application.educationalInformation.qualification }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>Specialization</label>
+            <p>{{ application.educationalInformation.specialization }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>College</label>
+            <p>{{ application.educationalInformation.collegeName }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>Graduation Year</label>
+            <p>{{ application.educationalInformation.graduationYear }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>Percentage</label>
+            <p>{{ application.educationalInformation.percentage }}%</p>
+          </div>
+
+        </div>
+
+        <hr>
+
+        <h4>Professional Information</h4>
+
+        <div class="row">
+
+          <div class="col-md-6 detail-item">
+            <label>Job Role</label>
+            <p>{{ application.professionalInformation.jobRole }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>Experience Type</label>
+            <p>{{ application.professionalInformation.experienceType }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>Years of Experience</label>
+            <p>{{ application.professionalInformation.yearsOfExperience ?? 'Not applicable' }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>Previous Company</label>
+            <p>{{ application.professionalInformation.previousCompany || 'Not applicable' }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>Expected Salary</label>
+            <p>₹{{ application.professionalInformation.expectedSalary }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>Preferred Location</label>
+            <p>{{ application.professionalInformation.preferredLocation }}</p>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <label>Notice Period</label>
+            <p>{{ application.professionalInformation.noticePeriod || 'Not applicable' }}</p>
+          </div>
+
+        </div>
+
+        <hr>
+
+        <h4>Technical Skills</h4>
+
+        <div class="skills-list">
+
+          @for (skill of application.skills; track $index) {
+
+            <div class="skill-item">
+              <strong>{{ skill.skillName }}</strong>
+              <span>{{ skill.proficiency }}</span>
+            </div>
+
+          }
+
+        </div>
+
+        <hr>
+
+        <h4>Projects</h4>
+
+        @if (application.projects.length > 0) {
+
+          @for (project of application.projects; track $index) {
+
+            <div class="project-item">
+
+              <h5>{{ project.projectTitle }}</h5>
+
+              <p>
+                <strong>Technologies:</strong>
+                {{ project.technologiesUsed }}
+              </p>
+
+              <p>{{ project.projectDescription }}</p>
+
+              @if (project.githubUrl) {
+                <a
+                  [href]="project.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View GitHub Project
+                </a>
+              }
+
+            </div>
+
+          }
+
+        } @else {
+
+          <p>No projects added.</p>
+
+        }
+
+        <hr>
+
+        <div class="detail-item">
+          <label>Application Submitted</label>
+          <p>{{ application.submittedAt | date:'medium' }}</p>
+        </div>
+
+      </div>
+
+    } @else {
+
+      <div class="not-found">
+        <h3>Application Not Found</h3>
+        <p>The requested application does not exist.</p>
+
+        <a routerLink="/applications" class="btn btn-primary">
+          Back to Applications
+        </a>
+      </div>
+
+    }
+
+  </div>
+
+</div>

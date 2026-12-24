@@ -1,0 +1,164 @@
+
+<div class="applications-page">
+
+  <div class="container py-5">
+
+    <div class="page-heading">
+      <span class="heading-label">JOBSPHERE DASHBOARD</span>
+      <h2>Applications</h2>
+      <p>Manage and review submitted job applications.</p>
+    </div>
+
+    <div class="dashboard-card">
+      <div>
+        <p>Total Applications</p>
+        <h2>{{ applications.length }}</h2>
+      </div>
+      <div class="dashboard-icon">📋</div>
+    </div>
+
+    <div class="filter-section">
+      <div class="row g-3">
+
+        <div class="col-md-7">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search applicant by name..."
+            [value]="searchTerm"
+            (input)="searchTerm = $any($event.target).value"
+          >
+        </div>
+
+        <div class="col-md-5">
+          <select
+            class="form-select"
+            [value]="selectedRole"
+            (change)="selectedRole = $any($event.target).value"
+          >
+            <option value="">All Job Roles</option>
+            <option value="Java Developer">Java Developer</option>
+            <option value="Frontend Developer">Frontend Developer</option>
+            <option value="Backend Developer">Backend Developer</option>
+            <option value="Full Stack Developer">Full Stack Developer</option>
+            <option value="Python Developer">Python Developer</option>
+            <option value="Data Analyst">Data Analyst</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    @if (filteredApplications.length > 0) {
+
+      <div class="row g-4">
+
+        @for (application of filteredApplications; track application.id) {
+
+          <div class="col-lg-6">
+
+            <div class="application-card">
+
+              <div class="card-header-custom">
+                <div>
+                  <h4>{{ application.personalInformation.fullName }}</h4>
+                  <p>{{ application.personalInformation.email }}</p>
+                </div>
+
+                <span class="experience-badge">
+                  {{ application.professionalInformation.experienceType }}
+                </span>
+              </div>
+
+              <hr>
+
+              <div class="application-info">
+
+                <p>
+                  <strong>Phone:</strong>
+                  {{ application.personalInformation.phone }}
+                </p>
+
+                <p>
+                  <strong>Qualification:</strong>
+                  {{ application.educationalInformation.qualification }}
+                </p>
+
+                <p>
+                  <strong>Job Role:</strong>
+                  {{ application.professionalInformation.jobRole }}
+                </p>
+
+                <p>
+                  <strong>Experience:</strong>
+                  {{ application.professionalInformation.yearsOfExperience ?? 0 }} years
+                </p>
+
+                <p>
+                  <strong>Expected Salary:</strong>
+                  ₹{{ application.professionalInformation.expectedSalary }}
+                </p>
+
+                <div class="skills-section">
+                  <strong>Skills:</strong>
+
+                  <div class="skills-list">
+                    @for (skill of application.skills; track $index) {
+                      <span class="skill-badge">
+                        {{ skill.skillName }}
+                      </span>
+                    }
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="card-actions">
+
+                <a
+                  [routerLink]="['/applications', application.id]"
+                  class="btn btn-details"
+                >
+                  View Details
+                </a>
+
+                <button
+                  type="button"
+                  class="btn btn-delete"
+                  (click)="deleteApplication(application.id)"
+                >
+                  Delete
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="empty-state">
+        <div class="empty-icon">📂</div>
+
+        <h3>No Applications Found</h3>
+
+        <p>
+          No matching applications are available.
+          Submit a new application to get started.
+        </p>
+
+        <a routerLink="/apply" class="btn btn-details">
+          Submit Application
+        </a>
+      </div>
+
+    }
+
+  </div>
+
+</div>

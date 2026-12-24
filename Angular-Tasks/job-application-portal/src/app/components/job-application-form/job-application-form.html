@@ -1,0 +1,456 @@
+
+<div class="container py-5">
+
+  <div class="text-center mb-5">
+    <h1 class="fw-bold">Job Application Form</h1>
+    <p class="text-muted">Complete your details to apply for your dream job.</p>
+  </div>
+
+  <!-- Reactive Form Status -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h5 class="fw-bold mb-3">Reactive Form Status</h5>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <strong>Valid:</strong>
+          <span [class.text-success]="formStatus.valid"
+                [class.text-danger]="formStatus.invalid">
+            {{ formStatus.valid }}
+          </span>
+        </div>
+
+        <div class="col-md-4">
+          <strong>Invalid:</strong> {{ formStatus.invalid }}
+        </div>
+
+        <div class="col-md-4">
+          <strong>Touched:</strong> {{ formStatus.touched }}
+        </div>
+
+        <div class="col-md-4">
+          <strong>Untouched:</strong> {{ formStatus.untouched }}
+        </div>
+
+        <div class="col-md-4">
+          <strong>Dirty:</strong> {{ formStatus.dirty }}
+        </div>
+
+        <div class="col-md-4">
+          <strong>Pristine:</strong> {{ formStatus.pristine }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- setValue and patchValue demonstration -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h5 class="fw-bold">Form Value Methods</h5>
+
+      <p class="text-muted">
+        Use these buttons to demonstrate setValue() and patchValue().
+      </p>
+
+      <button
+        type="button"
+        class="btn btn-outline-primary me-2 mb-2"
+        (click)="loadSampleUsingSetValue()">
+        Load Sample Data (setValue)
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-outline-secondary mb-2"
+        (click)="loadSampleUsingPatchValue()">
+        Update Selected Fields (patchValue)
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="applicationForm" (ngSubmit)="submitApplication()">
+
+    <!-- Personal Information -->
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body p-4" formGroupName="personalInformation">
+
+        <h4 class="fw-bold mb-4">1. Personal Information</h4>
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-control" formControlName="fullName">
+
+            <small class="text-danger"
+              *ngIf="personalInformation.get('fullName')?.touched &&
+              personalInformation.get('fullName')?.invalid">
+              Enter a valid name with at least 3 characters.
+            </small>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Email *</label>
+            <input type="email" class="form-control" formControlName="email">
+
+            <small class="text-danger"
+              *ngIf="personalInformation.get('email')?.touched &&
+              personalInformation.get('email')?.invalid">
+              Enter a valid Gmail, Outlook or Yahoo email.
+            </small>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Phone Number *</label>
+            <input type="text" class="form-control" formControlName="phone">
+
+            <small class="text-danger"
+              *ngIf="personalInformation.get('phone')?.touched &&
+              personalInformation.get('phone')?.invalid">
+              Enter a valid 10-digit phone number.
+            </small>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Date of Birth *</label>
+            <input type="date" class="form-control" formControlName="dateOfBirth">
+
+            <small class="text-danger"
+              *ngIf="personalInformation.get('dateOfBirth')?.touched &&
+              personalInformation.get('dateOfBirth')?.invalid">
+              Applicant must be at least 18 years old.
+            </small>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Gender *</label>
+            <select class="form-select" formControlName="gender">
+              <option value="">Select Gender</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">City *</label>
+            <input type="text" class="form-control" formControlName="city">
+          </div>
+
+          <div class="col-md-8">
+            <label class="form-label">Address *</label>
+            <textarea class="form-control" rows="2"
+              formControlName="address"></textarea>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">PIN Code *</label>
+            <input type="text" class="form-control" formControlName="pinCode">
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Educational Information -->
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body p-4" formGroupName="educationalInformation">
+
+        <h4 class="fw-bold mb-4">2. Educational Information</h4>
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label">Qualification *</label>
+            <select class="form-select" formControlName="qualification">
+              <option value="">Select Qualification</option>
+              <option value="B.Tech">B.Tech</option>
+              <option value="B.E">B.E</option>
+              <option value="B.Sc">B.Sc</option>
+              <option value="M.Tech">M.Tech</option>
+              <option value="MCA">MCA</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Specialization *</label>
+            <input type="text" class="form-control"
+              formControlName="specialization">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">College Name *</label>
+            <input type="text" class="form-control"
+              formControlName="collegeName">
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Graduation Year *</label>
+            <input type="number" class="form-control"
+              formControlName="graduationYear">
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Percentage *</label>
+            <input type="number" class="form-control"
+              formControlName="percentage">
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Professional Information -->
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body p-4" formGroupName="professionalInformation">
+
+        <h4 class="fw-bold mb-4">3. Professional Information</h4>
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label">Job Role *</label>
+            <select class="form-select" formControlName="jobRole">
+              <option value="">Select Job Role</option>
+              <option value="Java Developer">Java Developer</option>
+              <option value="Frontend Developer">Frontend Developer</option>
+              <option value="Full Stack Developer">Full Stack Developer</option>
+              <option value=".NET Developer">.NET Developer</option>
+              <option value="Data Analyst">Data Analyst</option>
+              <option value="Software Tester">Software Tester</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Experience Type *</label>
+            <select class="form-select" formControlName="experienceType">
+              <option value="Fresher">Fresher</option>
+              <option value="Experienced">Experienced</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Years of Experience</label>
+            <input type="number" class="form-control"
+              formControlName="yearsOfExperience">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Previous Company</label>
+            <input type="text" class="form-control"
+              formControlName="previousCompany">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Notice Period</label>
+            <select class="form-select" formControlName="noticePeriod">
+              <option value="">Select Notice Period</option>
+              <option value="Immediate">Immediate</option>
+              <option value="15 Days">15 Days</option>
+              <option value="30 Days">30 Days</option>
+              <option value="60 Days">60 Days</option>
+              <option value="90 Days">90 Days</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Expected Salary *</label>
+            <input type="number" class="form-control"
+              formControlName="expectedSalary">
+          </div>
+
+          <div class="col-md-8">
+            <label class="form-label">Preferred Location *</label>
+            <input type="text" class="form-control"
+              formControlName="preferredLocation">
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="fw-bold">4. Skills</h4>
+
+          <button type="button" class="btn btn-outline-primary btn-sm"
+            (click)="addSkill()" [disabled]="skills.length >= 10">
+            + Add Skill
+          </button>
+        </div>
+
+        <div formArrayName="skills">
+
+          <div class="row g-3 mb-3"
+            *ngFor="let skill of skills.controls; let i = index"
+            [formGroupName]="i">
+
+            <div class="col-md-5">
+              <label class="form-label">Skill Name *</label>
+              <input type="text" class="form-control"
+                formControlName="skillName">
+            </div>
+
+            <div class="col-md-5">
+              <label class="form-label">Proficiency *</label>
+              <select class="form-select" formControlName="proficiency">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+              <button type="button" class="btn btn-outline-danger w-100"
+                (click)="removeSkill(i)" [disabled]="skills.length === 1">
+                Remove
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <small class="text-danger"
+          *ngIf="skills.hasError('duplicateSkills')">
+          Duplicate skill names are not allowed.
+        </small>
+
+        <small class="text-danger d-block"
+          *ngIf="skills.hasError('maxlength')">
+          Maximum 10 skills are allowed.
+        </small>
+
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="fw-bold">5. Projects</h4>
+
+          <button type="button" class="btn btn-outline-primary btn-sm"
+            (click)="addProject()">
+            + Add Project
+          </button>
+        </div>
+
+        <div formArrayName="projects">
+
+          <div class="border rounded p-3 mb-3"
+            *ngFor="let project of projects.controls; let i = index"
+            [formGroupName]="i">
+
+            <div class="d-flex justify-content-between mb-3">
+              <h6 class="fw-bold">Project {{ i + 1 }}</h6>
+
+              <button type="button" class="btn btn-sm btn-outline-danger"
+                (click)="removeProject(i)">
+                Remove
+              </button>
+            </div>
+
+            <div class="row g-3">
+
+              <div class="col-md-6">
+                <label class="form-label">Project Title *</label>
+                <input type="text" class="form-control"
+                  formControlName="projectTitle">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Technologies Used *</label>
+                <input type="text" class="form-control"
+                  formControlName="technologiesUsed">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Project Description *</label>
+                <textarea class="form-control" rows="3"
+                  formControlName="projectDescription"></textarea>
+                <small class="text-muted">Minimum 20 characters.</small>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">GitHub URL</label>
+                <input type="url" class="form-control"
+                  formControlName="githubUrl"
+                  placeholder="https://github.com/username/project">
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Account Information -->
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body p-4" formGroupName="accountInformation">
+
+        <h4 class="fw-bold mb-4">6. Account Information</h4>
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label">Username *</label>
+            <input type="text" class="form-control"
+              formControlName="username">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Password *</label>
+            <input type="password" class="form-control"
+              formControlName="password">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Confirm Password *</label>
+            <input type="password" class="form-control"
+              formControlName="confirmPassword">
+          </div>
+
+          <div class="col-12">
+            <small class="text-danger"
+              *ngIf="accountInformation.hasError('passwordMismatch') &&
+              accountInformation.get('confirmPassword')?.touched">
+              Passwords do not match.
+            </small>
+
+            <div class="form-check mt-2">
+              <input type="checkbox" class="form-check-input"
+                id="termsAccepted" formControlName="termsAccepted">
+
+              <label class="form-check-label" for="termsAccepted">
+                I accept the terms and conditions.
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit and Reset -->
+    <div class="text-center mb-5">
+
+      <button type="submit" class="btn btn-primary btn-lg me-2">
+        Submit Application
+      </button>
+
+      <button type="button" class="btn btn-outline-secondary btn-lg"
+        (click)="resetForm()">
+        Reset Form
+      </button>
+
+    </div>
+
+  </form>
+</div>
