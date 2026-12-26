@@ -1,0 +1,61 @@
+
+using System;
+
+namespace VehicleRentalSystem
+{
+    public class Truck : Vehicle
+    {
+        // Truck-Specific Properties
+        public decimal LoadingCapacity { get; set; }
+        public int NumberOfWheels { get; set; }
+        public decimal MaximumLoad { get; set; }
+
+        // Parameterized Constructor
+        public Truck(
+            int vehicleId,
+            string vehicleName,
+            decimal rentalPricePerDay,
+            string registrationNumber,
+            string vehicleColor,
+            decimal loadingCapacity,
+            int numberOfWheels,
+            decimal maximumLoad)
+            : base(vehicleId, vehicleName, rentalPricePerDay)
+        {
+            RegistrationNumber = registrationNumber;
+            VehicleColor = vehicleColor;
+            LoadingCapacity = loadingCapacity;
+            NumberOfWheels = numberOfWheels;
+            MaximumLoad = maximumLoad;
+        }
+
+        // Method Overriding
+        public override decimal CalculateRental(int days)
+        {
+            decimal baseAmount = base.CalculateRental(days);
+            decimal loadingCharge = 1000m;
+
+            return baseAmount + loadingCharge;
+        }
+
+        // Display Vehicle Details
+        public override void DisplayVehicleDetails()
+        {
+            base.DisplayVehicleDetails();
+
+            Console.WriteLine("Vehicle Type: Truck");
+            Console.WriteLine($"Loading Capacity: {LoadingCapacity} Tons");
+            Console.WriteLine($"Number of Wheels: {NumberOfWheels}");
+            Console.WriteLine($"Maximum Load: {MaximumLoad} Tons");
+        }
+
+        // Truck-Specific Method
+        public void DisplayTruckFeatures()
+        {
+            Console.WriteLine("\nTruck Features");
+            Console.WriteLine($"Loading Capacity: {LoadingCapacity} Tons");
+            Console.WriteLine($"Wheels: {NumberOfWheels}");
+            Console.WriteLine($"Maximum Load: {MaximumLoad} Tons");
+        }
+    }
+}

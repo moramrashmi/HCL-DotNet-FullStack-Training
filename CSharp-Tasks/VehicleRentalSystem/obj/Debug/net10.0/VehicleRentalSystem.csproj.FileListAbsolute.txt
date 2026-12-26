@@ -1,0 +1,15 @@
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\bin\Debug\net10.0\VehicleRentalSystem.exe
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\bin\Debug\net10.0\VehicleRentalSystem.deps.json
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\bin\Debug\net10.0\VehicleRentalSystem.runtimeconfig.json
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\bin\Debug\net10.0\VehicleRentalSystem.dll
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\bin\Debug\net10.0\VehicleRentalSystem.pdb
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.AssemblyInfoInputs.cache
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.AssemblyInfo.cs
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.csproj.CoreCompileInputs.cache
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.sourcelink.json
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.dll
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\obj\Debug\net10.0\refint\VehicleRentalSystem.dll
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.pdb
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.genruntimeconfig.cache
+C:\Users\moram\OneDrive\Desktop\HTML-Tasks\CSharp-Tasks\VehicleRentalSystem\obj\Debug\net10.0\ref\VehicleRentalSystem.dll
